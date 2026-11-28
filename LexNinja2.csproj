@@ -10,16 +10,6 @@
     <Authors>Flimsy</Authors>
   </PropertyGroup>
 
-  <!-- Shipped build targets 0.111.1; 0.114-only APIs go through NinjaCompatibility. Verify the newer
-       API with -p:GameApiVersion=0.114.0-beta -p:RitsuLibPackageId=STS2.RitsuLib -p:RitsuLibVersion=0.6.16 -->
-  <PropertyGroup>
-    <GameApiVersion Condition="'$(GameApiVersion)' == ''">0.111.1</GameApiVersion>
-    <RitsuLibPackageId Condition="'$(RitsuLibPackageId)' == ''"
-      >STS2.RitsuLib.Compat.0.111.0</RitsuLibPackageId
-    >
-    <RitsuLibVersion Condition="'$(RitsuLibVersion)' == ''">0.6.14</RitsuLibVersion>
-  </PropertyGroup>
-
   <!-- OS Detection -->
   <PropertyGroup>
     <IsWindows>false</IsWindows>
@@ -109,11 +99,7 @@
     </PackageReference>
     <PackageReference Include="Miooowo.STS2RitsuLib.ModAnalyzers" Version="0.0.1" />
     <PackageReference Include="SmartFormat" Version="3.3.0" />
-    <PackageReference
-      Include="$(RitsuLibPackageId)"
-      Version="$(RitsuLibVersion)"
-      PrivateAssets="All"
-    />
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.11" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>

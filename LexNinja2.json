@@ -7,6 +7,6 @@
   "min_game_version": "0.111.1",
   "has_pck": true,
   "has_dll": true,
-  "dependencies": [{ "id": "BaseLib", "min_version": "3.4.8" }, { "id": "STS2-RitsuLib", "min_version": "0.6.14" }],
+  "dependencies": [{ "id": "BaseLib", "min_version": "3.4.8" }, { "id": "STS2-RitsuLib", "min_version": "0.6.16" }],
   "affects_gameplay": true
 }
