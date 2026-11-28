@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Godot;
 using LexNinja2.LexNinja2Code.Api.Extensions;
 using LexNinja2.LexNinja2Code.Api.Interface;
@@ -26,8 +26,6 @@ public class LexNinja2
     public override Color NameColor => Color;
     public override Color EnergyLabelOutlineColor => Color;
     public override Color MapDrawingColor => Color;
-
-    public override Color DreadNameColor => new("757575");
 
     public override CharacterGender Gender => CharacterGender.Masculine;
     public override int StartingHp => 68;

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using BaseLib.Utils;
 using Godot;
@@ -27,7 +27,6 @@ public class GetPeopleTax()
         ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     public override bool CanBeGeneratedInCombat => false;
-    public override bool IsAllowedInBlitz => false;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
