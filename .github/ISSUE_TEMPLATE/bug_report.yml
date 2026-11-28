@@ -1,5 +1,5 @@
-name: 🐛Bug反馈（游戏问题/崩溃）
-description: 提交Mod运行中的崩溃、卡牌/遗物效果异常、机制错误等。
+name: "🐛Bug反馈（游戏问题/崩溃） / Bug report (game issues & crashes)"
+description: "提交Mod运行中的崩溃、卡牌/遗物效果异常、机制错误等。 / Report crashes, wrong card or relic behaviour, broken mechanics."
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -8,93 +8,98 @@ body:
       value: |
         感谢你帮忙改进这个 Mod！请尽可能详细地填写以下信息。
 
+        Thanks for helping improve the mod! Please fill in as much detail as you can.
+
   - type: input
     id: mod-version
     attributes:
-      label: Mod版本
-      description: 你正在使用的蕾忍Mod版本（例如2.0.5），请在游戏中点击**设置**-下拉找到**模组设置**-找到**LexNinja2**-在右边看模组版本号
-      placeholder: "例如: 2.0.5"
+      label: Mod版本 / Mod version
+      description: 你正在使用的蕾忍Mod版本（例如3.1.1），请在游戏中点击**设置**-下拉找到**模组设置**-找到**LexNinja2**-在右边看模组版本号 / The LexNinja2 version you are running. In game open **Settings** → **Mod Settings** → **LexNinja2**; the version is shown on the right.
+      placeholder: "例如 / e.g. 3.1.1"
     validations:
       required: true
 
   - type: input
     id: game-version
     attributes:
-      label: 游戏版本
-      description: 游戏的版本号（请在游戏主界面右上角查看）
-      placeholder: "例如: 0.106"
+      label: 游戏版本 / Game version
+      description: 游戏的版本号（请在游戏主界面右上角查看） / The game version, shown in the top-right corner of the main menu.
+      placeholder: "例如 / e.g. 0.114.0"
     validations:
       required: true
 
   - type: input
     id: baselib-version
     attributes:
-      label: BaseLib 版本
-      description: 你正在使用的BaseLib版本（例如3.1.4），请在游戏中点击**设置**-下拉找到**模组设置**-找到**BaseLib**-在右边看模组版本号
-      placeholder: "例如: 3.1.4"
+      label: BaseLib 版本 / BaseLib version
+      description: 你正在使用的BaseLib版本（例如3.4.8），请在游戏中点击**设置**-下拉找到**模组设置**-找到**BaseLib**-在右边看模组版本号 / The BaseLib version you are running. In game open **Settings** → **Mod Settings** → **BaseLib**; the version is shown on the right.
+      placeholder: "例如 / e.g. 3.4.8"
     validations:
       required: true
 
   - type: input
     id: ritsulib-version
     attributes:
-      label: RitsuLib 版本
-      description: 你正在使用的RitsuLib版本（例如0.4.40），请在游戏中点击**设置**-下拉找到**模组设置**-找到**RitsuLib**-在右边看模组版本号
-      placeholder: "例如: 0.4.40"
+      label: RitsuLib 版本 / RitsuLib version
+      description: 你正在使用的RitsuLib版本（例如0.6.16），请在游戏中点击**设置**-下拉找到**模组设置**-找到**RitsuLib**-在右边看模组版本号 / The RitsuLib version you are running. In game open **Settings** → **Mod Settings** → **RitsuLib**; the version is shown on the right.
+      placeholder: "例如 / e.g. 0.6.16"
     validations:
-      required: true     
+      required: true
 
   - type: checkboxes
     id: version-check
     attributes:
-      label: 版本条件确认
-      description: 请确认以下环境要求
+      label: 版本条件确认 / Version checklist
+      description: 请确认以下环境要求 / Please confirm the following
       options:
-        - label: "我确认蕾忍Mod，BaseLib和RitsuLib都更新到了最新版"
+        - label: "我确认蕾忍Mod，BaseLib和RitsuLib都更新到了最新版 / LexNinja2, BaseLib and RitsuLib are all on the latest version"
           required: true
-        - label: "我确认游戏版本与蕾忍Mod版本匹配"
+        - label: "我确认游戏版本与蕾忍Mod版本匹配 / The game version matches this LexNinja2 version"
           required: true
-        - label: "我已尝试仅安装蕾忍Mod，BaseLib和RitsuLib三个Mod，并复现了问题。"
+        - label: "我已尝试仅安装蕾忍Mod，BaseLib和RitsuLib三个Mod，并复现了问题。/ I reproduced the bug with only LexNinja2, BaseLib and RitsuLib installed."
           required: true
 
   - type: textarea
     id: what-did
     attributes:
-      label: 你干了什么？
-      description: 清晰描述触发问题的操作步骤
+      label: 你干了什么？ / What did you do?
+      description: 清晰描述触发问题的操作步骤 / The exact steps that trigger the problem.
     validations:
       required: true
 
   - type: textarea
     id: what-happened
     attributes:
-      label: 发生了什么？
-      description: 描述实际出现的异常现象（崩溃、卡死、数值错误、效果缺失等）
+      label: 发生了什么？ / What happened?
+      description: 描述实际出现的异常现象（崩溃、卡死、数值错误、效果缺失等） / What actually happened — crash, freeze, wrong numbers, missing effect, etc.
     validations:
       required: true
 
   - type: textarea
     id: what-expected
     attributes:
-      label: 应该是什么？
-      description: 描述你期望的正确行为
+      label: 应该是什么？ / What did you expect?
+      description: 描述你期望的正确行为 / The behaviour you expected instead.
     validations:
       required: true
 
   - type: textarea
     id: logs
     attributes:
-      label: 日志内容
+      label: 日志内容 / Logs
       description: |
         请找到对应的日志文件并上传至任意日志分享网站，并把链接粘贴在这里。日志对排查问题至关重要！
-        
-        日志分享网站：比如 [Private Bin](https://logs.notifiarr.com/)、[GitHub Gist](https://gist.github.com/)、[Pastebin](https://pastebin.com/) 或 [Ubuntu Paste](https://paste.ubuntu.com/)。
-        
-        **日志位置：**
+
+        Upload the log file to any paste service and paste the link here — logs are essential for diagnosing the issue.
+
+        **日志位置 / Log locations：**
+
         - Windows: `%appdata%/SlayTheSpire2/logs`
         - macOS: `~/Library/Application Support/SlayTheSpire2/logs`
         - Linux: `~/.local/share/SlayTheSpire2/logs`
+
+        日志分享网站 / Paste services：[Private Bin](https://logs.notifiarr.com/)、[GitHub Gist](https://gist.github.com/)、[Pastebin](https://pastebin.com/)、[Ubuntu Paste](https://paste.ubuntu.com/)
       placeholder: |
-        在此粘贴有日志内容的外部链接...
+        在此粘贴有日志内容的外部链接... / Paste a link to the log here...
     validations:
       required: true
