@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using LexNinja2.LexNinja2Code.Api;
 using LexNinja2.LexNinja2Code.Api.Extensions;
 using LexNinja2.LexNinja2Code.Api.Powers;
 using MegaCrit.Sts2.Core.Combat;
@@ -66,7 +67,7 @@ public class TwoMonksPower : LexNinja2Power
         }
         var combatState = player.Creature.CombatState;
         Flash();
-        using (CardSelectCmd.PushSelector(new VakuuCardSelector()))
+        using (NinjaCompatibility.PushSelector(Owner.Player, new VakuuCardSelector()))
         {
             int cardsPlayed;
             for (cardsPlayed = 0; cardsPlayed < 30; cardsPlayed++)

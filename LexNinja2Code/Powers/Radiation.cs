@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using LexNinja2.LexNinja2Code.Api;
 using LexNinja2.LexNinja2Code.Api.Extensions;
 using LexNinja2.LexNinja2Code.Api.Powers;
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -30,7 +30,12 @@ public class Radiation : LexNinja2Power
             return;
         Flash();
         var radiation = (decimal)Owner.MaxHp * Amount / 100;
-        await CreatureCmd.LoseMaxHp(new ThrowingPlayerChoiceContext(), Owner, radiation, false);
+        await NinjaCompatibility.LoseMaxHp(
+            new ThrowingPlayerChoiceContext(),
+            Owner,
+            radiation,
+            null
+        );
     }
 
     private decimal CalculateMaxHp()

@@ -47,6 +47,8 @@ public partial class MainFile : Node
 
         harmony.PatchAll();
 
+        NinjaVersionPatches.Apply(harmony);
+
         ScriptManagerBridge.LookupScriptsInAssembly(typeof(MainFile).Assembly);
 
         try
