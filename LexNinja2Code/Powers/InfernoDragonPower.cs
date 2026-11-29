@@ -49,12 +49,27 @@ public class InfernoDragonPower : LexNinja2Power
         CardPlay? cardPlay
     )
     {
-        var extraDamage = CalculateExtraDamage(this) / 100;
-        return
+        if (
             dealer != Owner && !Owner.Pets.Contains(dealer)
             || !props.IsPoweredAttack()
             || cardSource == null
-            ? 1
-            : 1 + extraDamage;
+        )
+        {
+            return 1;
+        }
+
+        var extraDamage = CalculateExtraDamage(this) / 100;
+        var multiplier = 1 + extraDamage;
+
+        if (amount <= 0)
+            return multiplier;
+
+        var maxMultiplier = int.MaxValue / amount;
+        if (multiplier > maxMultiplier)
+        {
+            multiplier = maxMultiplier;
+        }
+
+        return multiplier;
     }
 }
