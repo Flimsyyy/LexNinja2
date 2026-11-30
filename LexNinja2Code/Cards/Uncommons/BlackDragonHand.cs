@@ -43,7 +43,7 @@ public class BlackDragonHand()
         {
             return;
         }
-        VfxCmd.PlayOnCreatureCenter(play.Target, "vfx/vfx_attack_lightning");
+        NinjaCompatibility.PlayOnCreatureCenter(play.Target, "vfx/vfx_attack_lightning");
         SfxCmd.Play("lightning_orb_evoke.mp3");
         await NinjaCompatibility.LoseMaxHp(
             choiceContext,

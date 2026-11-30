@@ -53,6 +53,25 @@ public static class NinjaCompatibility
             )
     );
 
+    // 0.114 gave these two a trailing `bool forceIfDead = false`, so the 0.111 signatures are gone.
+    private static readonly Lazy<MethodInfo?> PlayOnCreatureCenterMethod = new(() =>
+        FindStaticWithOptionalTail(
+            typeof(VfxCmd),
+            nameof(VfxCmd.PlayOnCreatureCenter),
+            typeof(Creature),
+            typeof(string)
+        )
+    );
+
+    private static readonly Lazy<MethodInfo?> PlayOnCreatureMethod = new(() =>
+        FindStaticWithOptionalTail(
+            typeof(VfxCmd),
+            nameof(VfxCmd.PlayOnCreature),
+            typeof(Creature),
+            typeof(string)
+        )
+    );
+
     public static Task LoseMaxHp(
         PlayerChoiceContext choiceContext,
         Creature creature,
@@ -111,6 +130,48 @@ public static class NinjaCompatibility
 
         throw new MissingMethodException("No card selector stack on this game version.");
     }
+
+    public static void PlayOnCreatureCenter(Creature target, string path) =>
+        InvokeVfx(PlayOnCreatureCenterMethod, nameof(PlayOnCreatureCenter), target, path);
+
+    public static void PlayOnCreature(Creature target, string path) =>
+        InvokeVfx(PlayOnCreatureMethod, nameof(PlayOnCreature), target, path);
+
+    private static void InvokeVfx(
+        Lazy<MethodInfo?> method,
+        string name,
+        Creature target,
+        string path
+    )
+    {
+        var resolved =
+            method.Value
+            ?? throw new MissingMethodException($"VfxCmd.{name} not found on this game version.");
+        resolved.Invoke(null, BindArguments(resolved, target, path));
+    }
+
+    /// <summary>
+    /// 找同名静态方法：前几个参数与旧签名一致，其余参数都有默认值（新版本在尾部追加的那种）。
+    /// 这样同一份代码在“旧签名”和“新签名”两个版本上都能拿到正确的方法。
+    /// </summary>
+    private static MethodInfo? FindStaticWithOptionalTail(
+        Type type,
+        string name,
+        params Type[] leadingTypes
+    ) =>
+        type.GetMethods(StaticLookup)
+            .Where(m => m.Name == name)
+            .Where(m =>
+                m.GetParameters() is { } parameters
+                && parameters.Length >= leadingTypes.Length
+                && parameters
+                    .Take(leadingTypes.Length)
+                    .Select(p => p.ParameterType)
+                    .SequenceEqual(leadingTypes)
+                && parameters.Skip(leadingTypes.Length).All(p => p.IsOptional || p.HasDefaultValue)
+            )
+            .OrderBy(m => m.GetParameters().Length)
+            .FirstOrDefault();
 
     private static object?[] BindArguments(MethodBase method, params object?[] supplied)
     {

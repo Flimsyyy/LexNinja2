@@ -35,7 +35,7 @@ public class GammaBlade()
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         NinjaAudio.Play("res://LexNinja2/audio/GammaBlade.mp3");
-        VfxCmd.PlayOnCreature(Owner.Creature, "vfx/vfx_sweeping_beam");
+        NinjaCompatibility.PlayOnCreature(Owner.Creature, "vfx/vfx_sweeping_beam");
         await Cmd.Wait(0.1f);
         await CommonActions
             .CardAttack(this, play, vfx: "vfx/vfx_attack_slash")
