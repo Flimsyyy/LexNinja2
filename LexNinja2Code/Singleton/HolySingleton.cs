@@ -22,11 +22,17 @@ public class HolySingleton() : HookedSingletonModel(HookType.Combat)
         CardModel? cardSource
     )
     {
-        var player = CurrentCombatState!.Players[0];
+        if (CurrentCombatState == null)
+        {
+            return Task.CompletedTask;
+        }
+
+        var player = CurrentCombatState.Players[0];
         if (dealer == null || player.Creature != dealer || cardSource == null)
         {
             return Task.CompletedTask;
         }
+
         if (cardSource.Tags.Contains(NinjaTags.Holy))
         {
             NinjaAudio.Play("res://LexNinja2/audio/YEEART.mp3", 0.5f);

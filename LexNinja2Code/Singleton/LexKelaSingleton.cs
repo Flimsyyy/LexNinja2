@@ -56,17 +56,23 @@ public class LexKelaSingleton()
             return;
         }
 
-        foreach (var player in CurrentCombatState!.Players)
+        if (CurrentCombatState == null)
+        {
+            return;
+        }
+        foreach (var player in CurrentCombatState.Players)
         {
             if (player.Creature.IsDead)
             {
                 continue;
             }
+
             if (_usedLexKela[player])
             {
                 _usedLexKela[player] = false;
                 continue;
             }
+
             if (_isActive[player])
             {
                 await LexKela.Gain(player, 1, this);

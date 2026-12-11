@@ -14,17 +14,19 @@ public class DirtyDataSingleton() : HookedSingletonModel(HookType.Combat)
 
     public override Task BeforeCombatStart()
     {
-        if (CurrentRunState is not RunState runState)
+        if (CurrentRunState is not RunState runState || NinjaRunData.DirtyData == null)
         {
             return Task.CompletedTask;
         }
-        var dirtyRunData = NinjaRunData.DirtyData!.Get(runState);
+
+        var dirtyRunData = NinjaRunData.DirtyData.Get(runState);
         IsChallengeMode = NinjaConfig.IsChallengeMode();
         if (NinjaConfig.IsChallengeMode() == dirtyRunData.IsChallengeMode)
         {
             IsDirtyData = false;
             return Task.CompletedTask;
         }
+
         MainFile.Logger.Warn(
             "Due to a mismatch between the current difficulty and the Run's difficulty, this Run is marked as Dirty Data."
         );
