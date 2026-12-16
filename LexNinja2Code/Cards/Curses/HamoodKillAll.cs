@@ -20,20 +20,20 @@ public class HamoodKillAll()
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
-            new CalculationBaseVar(0),
+            new CalculationBaseVar(999),
             new ExtraDamageVar(1),
             new CalculatedDamageVar(ValueProp.Unpowered).WithMultiplier(
                 (card, _) =>
                 {
-                    var baseDamage = 999;
                     if (card.Owner.Creature.CombatState == null)
-                        return baseDamage;
+                        return 0;
+                    var extraDamage = 0;
                     for (var i = 1; i < card.Owner.Creature.CombatState.RunState.Players.Count; i++)
                     {
-                        baseDamage *= 10;
-                        baseDamage += 9;
+                        extraDamage *= 10;
+                        extraDamage += 9;
                     }
-                    return baseDamage;
+                    return extraDamage * 1000;
                 }
             ),
         ];
