@@ -21,19 +21,19 @@ public class HamoodKillAll()
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
             new CalculationBaseVar(999),
-            new ExtraDamageVar(1),
+            new ExtraDamageVar(1000),
             new CalculatedDamageVar(ValueProp.Unpowered).WithMultiplier(
                 (card, _) =>
                 {
                     if (card.Owner.Creature.CombatState == null)
                         return 0;
-                    var extraDamage = 0;
+                    var multi = 0;
                     for (var i = 1; i < card.Owner.Creature.CombatState.RunState.Players.Count; i++)
                     {
-                        extraDamage *= 10;
-                        extraDamage += 9;
+                        multi *= 10;
+                        multi += 9;
                     }
-                    return extraDamage * 1000;
+                    return multi;
                 }
             ),
         ];
