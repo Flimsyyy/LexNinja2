@@ -38,7 +38,7 @@ public class CountlessVampireDog()
         {
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/CountlessVampireDog.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/CountlessVampireDog.mp3");
         var num =
             RitsuLibFramework.GetMaxHandSize(Owner)
             - CardPile.GetCards(Owner, PileType.Hand).Count();

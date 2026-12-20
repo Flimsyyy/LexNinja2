@@ -66,7 +66,7 @@ public class ThreeDuuz : LexNinja2Relic
         if (cardPlay.Card == CardBeingPlayed)
         {
             Flash();
-            NinjaAudio.Play("res://LexNinja2/audio/3Duuz.mp3");
+            NinjaAudio.PlaySfx("res://LexNinja2/audio/3Duuz.mp3");
             await CardPileCmd.Draw(context, 2, cardPlay.Card.Owner);
             WasUsedThisTurn = true;
             CardBeingPlayed = null;

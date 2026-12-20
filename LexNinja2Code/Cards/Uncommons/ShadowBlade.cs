@@ -34,7 +34,7 @@ public class ShadowBlade()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/ShadowBlade.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/ShadowBlade.mp3");
         await CommonActions
             .CardAttack(this, play, vfx: "vfx/vfx_attack_slash", tmpSfx: "heavy_attack.mp3")
             .Execute(choiceContext);

@@ -28,7 +28,7 @@ public class FrogFrogGo()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/FrogFrogGo.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/FrogFrogGo.mp3");
         if (Ninjutsu(play))
         {
             await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);

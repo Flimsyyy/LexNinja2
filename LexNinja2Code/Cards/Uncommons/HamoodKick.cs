@@ -28,7 +28,7 @@ public class HamoodKick()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/HamoodKick.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/HamoodKick.mp3");
         await CommonActions
             .CardAttack(this, play, tmpSfx: "blunt_attack.mp3")
             .WithHitVfxNode((Func<Creature, Node2D>)(t => NBigSlashImpactVfx.Create(t)!))

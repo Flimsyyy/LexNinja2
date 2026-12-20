@@ -45,7 +45,7 @@ public class XiangPiaoPiao : LexNinja2Relic
         if (side != Owner.Creature.Side)
             return;
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/XiangPiaoPiao.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/XiangPiaoPiao.mp3");
         await LexKela.Gain(Owner, DynamicVars.LexKela().IntValue, this);
     }
 
@@ -57,7 +57,7 @@ public class XiangPiaoPiao : LexNinja2Relic
     {
         if (creature != Owner.Creature)
             return Task.CompletedTask;
-        NinjaAudio.Play("res://LexNinja2/audio/Cry.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Cry.mp3");
         return Task.CompletedTask;
     }
 }

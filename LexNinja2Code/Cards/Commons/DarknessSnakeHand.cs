@@ -28,7 +28,7 @@ public class DarknessSnakeHand()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/DarknessSnakeHand.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/DarknessSnakeHand.mp3");
         await LexKela.Gain(this);
         await CommonActions.Draw(this, choiceContext);
         foreach (var card in PileType.Hand.GetPile(Owner).Cards.Where(c => !c.EnergyCost.CostsX))

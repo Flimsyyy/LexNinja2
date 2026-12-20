@@ -22,14 +22,14 @@ public class DarknessCrawl()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/DarknessCrawl.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/DarknessCrawl.mp3");
         await NinjaAnim.TriggerCastAnim(this);
         var evokeCount = ResolveEnergyXValue();
         if (!NinjaConfig.IsChallengeMode() && IsUpgraded)
             evokeCount++;
         for (var i = 0; i < evokeCount; ++i)
         {
-            NinjaAudio.Play("res://LexNinja2/audio/Crawl.mp3");
+            NinjaAudio.PlaySfx("res://LexNinja2/audio/Crawl.mp3");
             await CommonActions.CardBlock(this, play);
             await LexKela.Gain(this);
         }

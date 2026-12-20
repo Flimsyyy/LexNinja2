@@ -21,7 +21,7 @@ public class ScareForm()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/pick.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/pick.mp3");
         await CommonActions.ApplySelf<ScarePower>(choiceContext, this);
     }
 

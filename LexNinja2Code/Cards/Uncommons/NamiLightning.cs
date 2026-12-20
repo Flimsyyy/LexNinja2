@@ -20,7 +20,7 @@ public class NamiLightning()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/NamiLightning.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/NamiLightning.mp3");
         await CommonActions.Draw(this, choiceContext);
     }
 

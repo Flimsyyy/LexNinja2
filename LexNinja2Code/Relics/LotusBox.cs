@@ -31,7 +31,7 @@ public class LotusBox : LexNinja2Relic
         if (room is not CombatRoom)
             return;
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/LotusBox.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/LotusBox.mp3");
         await PowerCmd.Apply<Pain>(
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,
@@ -50,7 +50,7 @@ public class LotusBox : LexNinja2Relic
     {
         if (creature != Owner.Creature)
             return Task.CompletedTask;
-        NinjaAudio.Play("res://LexNinja2/audio/Cry.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Cry.mp3");
         return Task.CompletedTask;
     }
 }

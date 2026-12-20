@@ -80,7 +80,7 @@ public class KFC : LexNinja2Relic
             return;
         }
         await TaskHelper.RunSafely(DoActivateVisuals());
-        NinjaAudio.Play("res://LexNinja2/audio/KFC.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/KFC.mp3");
         var distinctForCombat = CardFactory.GetDistinctForCombat(
             Owner,
             from c in ModelDb

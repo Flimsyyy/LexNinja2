@@ -25,7 +25,7 @@ public class IgnisHealingPower : LexNinja2Power
     {
         if (player != Owner.Player)
             return;
-        NinjaAudio.Play("res://LexNinja2/audio/Die!Worm.ogg");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Die!Worm.ogg");
         await CreatureCmd.Damage(
             choiceContext,
             Owner,

@@ -42,7 +42,7 @@ public class WildSnakeGodPower : LexNinja2Power
             return Task.CompletedTask;
         }
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/WildSnakeGod.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/WildSnakeGod.mp3");
         var cards = PileType
             .Hand.GetPile(Owner.Player!)
             .Cards.Where(c => !c.EnergyCost.CostsX)

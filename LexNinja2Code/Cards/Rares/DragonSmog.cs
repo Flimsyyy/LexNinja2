@@ -29,7 +29,7 @@ public class DragonSmog()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/DragonSmog.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/DragonSmog.mp3");
         await CommonActions.ApplySelf<IntangiblePower>(choiceContext, this);
         if (!Ninjutsu(play))
         {

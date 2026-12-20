@@ -48,19 +48,18 @@ public class TheGreatSeal : ModEventTemplate
     protected override Task BeforeEventStarted(bool isPreFinished)
     {
         // NinjaAudio.Stop("res://LexNinja2/audio/TheGreatSeal.mp3",10f);
-        NinjaAudio.Stop("res://LexNinja2/audio/TheGreatSeal2.mp3", 10f);
-        NinjaAudio.Play("res://LexNinja2/audio/TheGreatSeal0.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/TheGreatSeal0.mp3");
         Cmd.Wait(2f, true);
-        NinjaAudio.Play("res://LexNinja2/audio/Hamood.mp3", 0.25f);
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Hamood.mp3", 0.25f);
         // NinjaAudio.PlayLooped("res://LexNinja2/audio/TheGreatSeal.mp3",0.25f);
-        NinjaAudio.PlayLooped("res://LexNinja2/audio/TheGreatSeal2.mp3", 0.25f);
+        NinjaAudio.PlayMusic("res://LexNinja2/audio/TheGreatSeal2.mp3", 0.25f);
         return Task.CompletedTask;
     }
 
     protected override void OnEventFinished()
     {
         // NinjaAudio.Stop("res://LexNinja2/audio/TheGreatSeal.mp3",15f);
-        NinjaAudio.Stop("res://LexNinja2/audio/TheGreatSeal2.mp3", 15f);
+        NinjaAudio.StopMusic("res://LexNinja2/audio/TheGreatSeal2.mp3", 15f);
     }
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions() =>
@@ -113,19 +112,19 @@ public class TheGreatSeal : ModEventTemplate
             ).ToList()
         );
         SetEventFinished(PageDescription("OPTION_2"));
-        NinjaAudio.Play("res://LexNinja2/audio/KillYourGrandpa.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/KillYourGrandpa.mp3");
         await Cmd.Wait(2.5f);
-        NinjaAudio.Play("res://LexNinja2/audio/HamoodKick.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/HamoodKick.mp3");
         NDebugAudioManager.Instance?.Play("blunt_attack.mp3", 0.8f, PitchVariance.Medium);
         await Cmd.Wait(1.5f);
         NDebugAudioManager.Instance?.Play("heavy_attack.mp3", 0.8f, PitchVariance.Medium);
-        NinjaAudio.Play("res://LexNinja2/audio/KillHamood.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/KillHamood.mp3");
     }
 
     private async Task HamoodKillAll()
     {
-        NinjaAudio.Play("res://LexNinja2/audio/Hamood.mp3");
-        NinjaAudio.Play("res://LexNinja2/audio/KillAll.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Hamood.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/KillAll.mp3");
         CardCmd.PreviewCardPileAdd(
             await CardPileCmd.Add(Owner!.RunState.CreateCard<HamoodKillAll>(Owner), PileType.Deck)
         );

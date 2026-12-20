@@ -21,7 +21,7 @@ public class BecomeNong() : LexNinja2Card(1, CardType.Power, CardRarity.Rare, Ta
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         await NinjaAnim.TriggerCastAnim(this);
-        NinjaAudio.Play("res://LexNinja2/audio/BecomeNong.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/BecomeNong.mp3");
         CardModel? card;
         if (!NinjaConfig.IsChallengeMode() || IsUpgraded)
         {

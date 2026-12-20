@@ -24,7 +24,7 @@ public class BladeDefence()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/BladeDefence.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/BladeDefence.mp3");
         await CommonActions.ApplySelf<BladeDefencePower>(choiceContext, this);
     }
 

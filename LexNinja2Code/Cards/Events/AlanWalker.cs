@@ -24,11 +24,10 @@ public class AlanWalker() : LexNinja2BaseCard(3, CardType.Power, CardRarity.Even
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Stop("res://LexNinja2/audio/Faded.mp3", 5f);
-        NinjaAudio.Play("res://LexNinja2/audio/AlanWalker.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/AlanWalker.mp3");
         await CommonActions.ApplySelf<AlanWalkerPower>(choiceContext, this);
         await Cmd.Wait(0.5f);
-        NinjaAudio.PlayLooped("res://LexNinja2/audio/Faded.mp3", 0.6f);
+        NinjaAudio.PlayMusic("res://LexNinja2/audio/Faded.mp3", 0.6f);
     }
 
     protected override void OnUpgrade()

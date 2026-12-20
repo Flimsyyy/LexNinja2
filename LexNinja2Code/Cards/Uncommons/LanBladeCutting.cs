@@ -30,7 +30,7 @@ public class LanBladeCutting()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/LanBladeCutting.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/LanBladeCutting.mp3");
         await CommonActions.ApplySelf<LanBladePower>(choiceContext, this);
 
         if (!Ninjutsu(play))

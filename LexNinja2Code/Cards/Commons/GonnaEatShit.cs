@@ -29,7 +29,7 @@ public class GonnaEatShit()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/GonnaEatShit.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/GonnaEatShit.mp3");
         await NinjaAnim.TriggerCastAnim(this);
         await CreatureCmd.Damage(
             choiceContext,

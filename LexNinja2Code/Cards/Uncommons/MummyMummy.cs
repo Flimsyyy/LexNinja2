@@ -20,7 +20,7 @@ public class MummyMummy() : LexNinja2Card(1, CardType.Power, CardRarity.Uncommon
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/MummyMummy.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/MummyMummy.mp3");
         await CommonActions.ApplySelf<MummyPower>(choiceContext, this);
     }
 

@@ -35,7 +35,7 @@ public class ShadeCrossSlash()
     {
         if (Ninjutsu(play))
         {
-            NinjaAudio.Play("res://LexNinja2/audio/ShadeCrossSlash.mp3");
+            NinjaAudio.PlaySfx("res://LexNinja2/audio/ShadeCrossSlash.mp3");
             var nGrandFinaleVfx = NGrandFinaleVfx.Create(Owner.Creature);
             if (nGrandFinaleVfx != null)
             {
@@ -49,7 +49,7 @@ public class ShadeCrossSlash()
         }
         else
         {
-            NinjaAudio.Play("res://LexNinja2/audio/YiCut.mp3");
+            NinjaAudio.PlaySfx("res://LexNinja2/audio/YiCut.mp3");
             await CommonActions
                 .CardAttack(
                     this,

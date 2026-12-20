@@ -24,7 +24,7 @@ public class SouthCrossSeal()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/SouthCrossSeal.wav");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/SouthCrossSeal.wav");
         await CreatureCmd.Stun(play.Target!);
         await CreatureCmd.GainBlock(play.Target!, 50, ValueProp.Unpowered, play);
         if (!Ninjutsu(play))

@@ -25,7 +25,7 @@ public class PlasmaArrow()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/PlasmaArrow.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/PlasmaArrow.mp3");
         await CommonActions
             .CardAttack(this, play)
             .WithHitVfxNode(t => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Aqua))

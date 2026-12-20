@@ -22,7 +22,7 @@ public class WildSnakeGod() : LexNinja2Card(0, CardType.Power, CardRarity.Uncomm
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/WildSnakeGod.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/WildSnakeGod.mp3");
         await CommonActions.ApplySelf<WildSnakeGodPower>(choiceContext, this);
     }
 

@@ -30,7 +30,7 @@ public class SaltyFish() : LexNinja2BaseCard(0, CardType.Skill, CardRarity.Token
         );
         if (card == null)
             return;
-        NinjaAudio.Play("res://LexNinja2/audio/SaltyFish.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/SaltyFish.mp3");
         card.SetToFreeThisTurn();
         await CardPileCmd.Add(card, PileType.Hand);
     }

@@ -34,7 +34,7 @@ public class InfiniteSnakeBitesPower : LexNinja2Power
         if (player != Owner.Player)
             return;
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/ShootOnThis.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/ShootOnThis.mp3");
         for (var i = 0; i < Amount; i++)
         {
             CardModel card = CombatState.CreateCard<AngrySnakeBite>(Owner.Player);

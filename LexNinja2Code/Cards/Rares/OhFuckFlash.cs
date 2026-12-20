@@ -23,13 +23,13 @@ public class OhFuckFlash()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/OhFuckFlash.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/OhFuckFlash.mp3");
         await CommonActions.ApplySelf<BufferPower>(choiceContext, this);
         if (!Ninjutsu(play))
         {
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/Flash.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Flash.mp3");
         await CommonActions.ApplySelf<OhFuckFlashPower>(choiceContext, this);
         PlayerCmd.EndTurn(Owner, false);
     }

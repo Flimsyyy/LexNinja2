@@ -31,7 +31,7 @@ public class GoodNight() : LexNinja2Card(0, CardType.Skill, CardRarity.Uncommon,
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/GoodNight.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/GoodNight.mp3");
         await CommonActions.ApplySelf<GoodNightPower>(choiceContext, this);
         await LexKela.Gain(this);
         PlayerCmd.EndTurn(Owner, false);

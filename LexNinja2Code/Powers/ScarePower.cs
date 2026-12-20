@@ -28,7 +28,7 @@ public class ScarePower : LexNinja2Power
     {
         if (player != Owner.Player)
             return;
-        NinjaAudio.Play("res://LexNinja2/audio/吓我一跳释放忍术.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/吓我一跳释放忍术.mp3");
         var cards = GetNinjutsuCards(Owner.Player);
         for (var i = 0; i < Amount; i++)
         {

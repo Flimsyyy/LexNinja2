@@ -39,7 +39,7 @@ public class HeBullyMe() : LexNinja2Card(3, CardType.Skill, CardRarity.Rare, Tar
                 this
             );
         }
-        NinjaAudio.Play("res://LexNinja2/audio/HeBullyMe.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/HeBullyMe.mp3");
         PlayerCmd.EndTurn(Owner, false);
     }
 

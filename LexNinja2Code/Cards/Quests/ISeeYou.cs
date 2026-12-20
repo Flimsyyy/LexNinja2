@@ -74,7 +74,7 @@ public class ISeeYou() : LexNinja2BaseCard(-1, CardType.Quest, CardRarity.Quest,
     protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
     {
         var alreadyHasFrail = Owner.Creature.HasPower<FrailPower>();
-        NinjaAudio.Play("res://LexNinja2/audio/ISeeYou.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/ISeeYou.mp3");
         var powerModel = await PowerCmd.Apply<FrailPower>(
             choiceContext,
             Owner.Creature,
@@ -100,14 +100,14 @@ public class ISeeYou() : LexNinja2BaseCard(-1, CardType.Quest, CardRarity.Quest,
 
         if (DynamicVars["boss"].BaseValue > 0)
         {
-            NinjaAudio.Stop("res://LexNinja2/audio/WhereRUNow.mp3");
-            NinjaAudio.Play("res://LexNinja2/audio/WhereRUNow.mp3", 0.15f);
+            NinjaAudio.StopMusic("res://LexNinja2/audio/WhereRUNow.mp3");
+            NinjaAudio.PlaySfx("res://LexNinja2/audio/WhereRUNow.mp3", 0.15f);
             return;
         }
         if (pile is { Type: PileType.Deck })
         {
-            NinjaAudio.Stop("res://LexNinja2/audio/Fadeded.mp3");
-            NinjaAudio.Play("res://LexNinja2/audio/Fadeded.mp3");
+            NinjaAudio.StopMusic("res://LexNinja2/audio/Fadeded.mp3");
+            NinjaAudio.PlaySfx("res://LexNinja2/audio/Fadeded.mp3");
             CardModel aW = Owner.RunState.CreateCard<AlanWalker>(Owner);
             CardCmd.Upgrade(aW);
             CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(aW, PileType.Deck));

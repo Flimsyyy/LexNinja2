@@ -53,7 +53,7 @@ public class IRepresentShinobiPower : LexNinja2Power, ISecondaryResourceHookList
             IsUsedThisTurn = true;
         }
 
-        NinjaAudio.Play("res://LexNinja2/audio/IRepresentShinobi.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/IRepresentShinobi.mp3");
         await PlayerCmd.GainEnergy(Amount, Owner.Player);
     }
 

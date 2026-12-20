@@ -50,7 +50,7 @@ public class DarkSoulCut()
             NGroundFireVfx.Create(Owner.Creature, VfxColor.Purple)!
         );
         SfxCmd.Play("event:/sfx/characters/attack_fire");
-        NinjaAudio.Play("res://LexNinja2/audio/DarkSoulCut.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/DarkSoulCut.mp3");
         var shouldTriggerFatal = play.Target!.Powers.All(p => p.ShouldOwnerDeathTriggerFatal());
         var hitPoint = play.Target.CurrentHp;
 

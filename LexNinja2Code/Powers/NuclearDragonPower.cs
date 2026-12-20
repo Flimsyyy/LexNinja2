@@ -65,7 +65,7 @@ public class NuclearDragonPower : LexNinja2Power
             return;
         }
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/NuclearDragon.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/NuclearDragon.mp3");
         await LexKela.Gain(Owner.Player, Amount, this);
 
         var child = NGroundFireVfx.Create(Owner);

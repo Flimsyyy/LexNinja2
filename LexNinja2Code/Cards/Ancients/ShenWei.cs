@@ -24,7 +24,7 @@ public class ShenWei()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/ShenWei.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/ShenWei.mp3");
         if (Ninjutsu(play))
         {
             await CommonActions.ApplySelf<IntangiblePower>(choiceContext, this);

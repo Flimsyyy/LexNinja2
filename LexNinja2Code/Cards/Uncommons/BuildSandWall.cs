@@ -34,7 +34,7 @@ public class BuildSandWall()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/BuildSandWall.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/BuildSandWall.mp3");
         await CommonActions.ApplySelf<BuildSandWallPower>(choiceContext, this);
         if (!Ninjutsu(play))
         {

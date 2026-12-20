@@ -21,7 +21,7 @@ public class YeSuanMilk() : LexNinja2BaseCard(0, CardType.Skill, CardRarity.Toke
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/YeSuanMilk.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/YeSuanMilk.mp3");
         await LexKela.Gain(this);
     }
 

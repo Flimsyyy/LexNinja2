@@ -41,7 +41,7 @@ public class HamoodKillAll()
 
     protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/KillAll.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/KillAll.mp3");
         await CreatureCmd.Damage(
             choiceContext,
             Owner.Creature.CombatState!.Creatures.Where(c => !c.IsPet),
@@ -49,7 +49,7 @@ public class HamoodKillAll()
             DynamicVars.CalculatedDamage.Props,
             Owner.Creature // need not null
         );
-        NinjaAudio.Play("res://LexNinja2/audio/Kill!@#A%ll.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Kill!@#A%ll.mp3");
     }
 
     public override bool HasTurnEndInHandEffect => true;

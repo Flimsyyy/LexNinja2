@@ -75,7 +75,7 @@ public class MachineNinja : LexNinja2Relic
         }
 
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/machine.mp3", 0.7f);
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/machine.mp3", 0.7f);
         WasUsedThisTurn = true;
         CardBeingPlayed = null;
         Status = RelicStatus.Normal;

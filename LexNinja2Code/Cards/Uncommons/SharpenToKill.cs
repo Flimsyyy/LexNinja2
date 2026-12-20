@@ -22,7 +22,7 @@ public class SharpenToKill()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/SharpenToKill.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/SharpenToKill.mp3");
         await CommonActions
             .CardAttack(this, play, vfx: "vfx/vfx_attack_slash")
             .Execute(choiceContext);

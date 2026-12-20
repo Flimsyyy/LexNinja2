@@ -31,7 +31,7 @@ public class SwallowSteps() : LexNinja2Card(0, CardType.Skill, CardRarity.Uncomm
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/FrzMudSwallow.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/FrzMudSwallow.mp3");
         await CommonActions.Draw(this, choiceContext);
         var lastCard = NinjaHelper.LastCard(this);
         if (lastCard == null || !lastCard.Tags.Contains(NinjaTags.Ninjutsu))
@@ -39,7 +39,7 @@ public class SwallowSteps() : LexNinja2Card(0, CardType.Skill, CardRarity.Uncomm
             return;
         }
         await Cmd.Wait(0.5f);
-        NinjaAudio.Play("res://LexNinja2/audio/Running.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/Running.mp3");
         await NinjaHelper.DrawExtra(this, choiceContext);
     }
 

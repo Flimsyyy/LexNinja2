@@ -38,7 +38,7 @@ public class BeastShout()
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         await NinjaAnim.TriggerCastAnim(this);
-        NinjaAudio.Play("res://LexNinja2/audio/BeastShout.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/BeastShout.mp3");
         await Cmd.Wait(0.5f);
         await CommonActions
             .CardAttack(
@@ -52,7 +52,7 @@ public class BeastShout()
         {
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/BeastVoice.mp3");
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/BeastVoice.mp3");
         await PowerCmd.Apply<StrengthPower>(
             choiceContext,
             CombatState!.HittableEnemies,
