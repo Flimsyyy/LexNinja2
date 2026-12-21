@@ -40,39 +40,4 @@ public class ScienceSingleton()
         }
         await LexKela.Spend(card.Owner, 1, card);
     }
-
-    // public Task AfterSecondaryResourceChanged(SecondaryResourceChangeContext context)
-    // {
-    //     if (context.Definition.Id == LexKela.Id)
-    //     {
-    //         RefreshScienceCostDisplays(context.Player);
-    //     }
-    //     return Task.CompletedTask;
-    // }
-    //
-    // public Task AfterSecondaryResourceReset(SecondaryResourceChangeContext context)
-    // {
-    //     if (context.Definition.Id == LexKela.Id)
-    //     {
-    //         RefreshScienceCostDisplays(context.Player);
-    //     }
-    //     return Task.CompletedTask;
-    // }
-    //
-    // private static void RefreshScienceCostDisplays(Player player)
-    // {
-    //     var combatState = player.PlayerCombatState;
-    //     if (combatState == null)
-    //     {
-    //         return;
-    //     }
-    //
-    //     foreach (var card in combatState.Hand.Cards)
-    //     {
-    //         if (card.Keywords.Contains(NinjaKeyword.Science))
-    //         {
-    //             card.InvokeEnergyCostChanged();
-    //         }
-    //     }
-    // }
 }
