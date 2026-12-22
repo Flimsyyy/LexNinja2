@@ -9,7 +9,9 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace LexNinja2.LexNinja2Code.Powers;
 
@@ -28,10 +30,18 @@ public class ScarePower : LexNinja2Power
     {
         if (player != Owner.Player)
             return;
+        if (SkipProcess())
+        {
+            return;
+        }
         NinjaAudio.PlaySfx("res://LexNinja2/audio/吓我一跳释放忍术.mp3");
         var cards = GetNinjutsuCards(Owner.Player);
         for (var i = 0; i < Amount; i++)
         {
+            if (SkipProcess())
+            {
+                return;
+            }
             var card = CardFactory
                 .GetDistinctForCombat(
                     Owner.Player,
@@ -42,12 +52,9 @@ public class ScarePower : LexNinja2Power
                 .FirstOrDefault();
             if (card == null)
             {
-                return;
+                continue;
             }
-            // if (!(Owner.HasPower<WePeacePower>()&&card.Type==CardType.Attack))
-            // {
             await CardCmd.AutoPlay(choiceContext, card.CreateDupe(player), null);
-            // }
         }
     }
 
@@ -55,6 +62,20 @@ public class ScarePower : LexNinja2Power
         pool.GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
             .Where(c => c.Tags.Contains(NinjaTags.Ninjutsu))
             .ToList();
+
+    private bool SkipProcess()
+    {
+        if (Owner.CombatState!.HittableEnemies.Count != 0)
+            return false;
+        TalkCmd.Play(
+            new LocString("powers", "LEX_NINJA2_POWER_TWO_MONKS_POWER.no_enemy"),
+            Owner,
+            VfxColor.Black,
+            VfxDuration.Standard
+        );
+        NinjaAudio.PlaySfx("res://LexNinja2/audio/NoHand.mp3");
+        return true;
+    }
 
     private static List<CardModel> GetNinjutsuCards(Player player)
     {
