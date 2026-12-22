@@ -43,22 +43,11 @@ public class BecomeNongPower : LexNinja2Power
         if (card == null)
             return;
 
-        if (Owner.CombatState!.RunState.Players.Count > 1)
-        {
-            //清除卡牌上多余的信息
-            var cardToClone = CardModel.FromSerializable(card.ToSerializable());
-            for (var i = 0; i < Amount; i++)
-            {
-                var cardModel = Owner.Player!.RunState.CloneCard(cardToClone);
-                cardModel.Owner = Owner.Player!;
-                CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(cardModel, PileType.Deck));
-            }
-            return;
-        }
-
+        var cardToClone = CardModel.FromSerializable(card.ToSerializable());
         for (var i = 0; i < Amount; i++)
         {
-            var cardModel = Owner.Player!.RunState.CloneCard(card);
+            var cardModel = Owner.Player!.RunState.CloneCard(cardToClone);
+            cardModel.Owner = Owner.Player;
             CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(cardModel, PileType.Deck));
         }
     }
