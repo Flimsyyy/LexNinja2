@@ -58,7 +58,7 @@ public static class NinjaAudio
     }
 
     // 循环播放音乐（可调音量、音调）
-    public static void PlayMusic(string path, float volume = 0.5f, float pitch = 1f)
+    public static void PlayMusicLooped(string path, float volume = 0.5f, float pitch = 1f)
     {
         if (!NinjaConfig.IsEnableNinjaSfx())
         {

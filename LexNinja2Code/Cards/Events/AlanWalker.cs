@@ -27,7 +27,7 @@ public class AlanWalker() : LexNinja2BaseCard(3, CardType.Power, CardRarity.Even
         NinjaAudio.PlaySfx("res://LexNinja2/audio/AlanWalker.mp3");
         await CommonActions.ApplySelf<AlanWalkerPower>(choiceContext, this);
         await Cmd.Wait(0.5f);
-        NinjaAudio.PlayMusic("res://LexNinja2/audio/Faded.mp3", 0.6f);
+        NinjaAudio.PlayMusicLooped("res://LexNinja2/audio/Faded.mp3", 0.6f);
     }
 
     protected override void OnUpgrade()
