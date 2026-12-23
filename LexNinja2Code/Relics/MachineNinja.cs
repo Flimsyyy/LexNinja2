@@ -26,7 +26,7 @@ public class MachineNinja : LexNinja2Relic
     //     if (side != Owner.Creature.Side)
     //         return;
     //     Flash();
-    //     NinjaAudio.Play("res://LexNinja2/audio/machine.mp3");
+    //     NinjaAudio.Play(NinjaAudioPaths.Machine);
     //     PowerCmd.Apply<SciencePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 1, null, null);
     // }
     private bool _wasUsedThisTurn;
@@ -75,7 +75,7 @@ public class MachineNinja : LexNinja2Relic
         }
 
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/machine.mp3", 0.7f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Machine, 0.7f);
         WasUsedThisTurn = true;
         CardBeingPlayed = null;
         Status = RelicStatus.Normal;

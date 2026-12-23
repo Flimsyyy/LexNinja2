@@ -27,7 +27,7 @@ public class PastHasGoneHand() : LexNinja2Card(1, CardType.Skill, CardRarity.Rar
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/PastHasGoneHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.PastHasGoneHand);
         var discard = PileType.Discard.GetPile(Owner).Cards;
         var max = discard.Count;
         var exhaustAmount = 0;
@@ -41,6 +41,7 @@ public class PastHasGoneHand() : LexNinja2Card(1, CardType.Skill, CardRarity.Rar
                     VfxColor.Black,
                     VfxDuration.Standard
                 );
+                NinjaAudio.PlaySfx(NinjaAudioPaths.ICantImagine);
                 break;
             }
             exhaustAmount++;

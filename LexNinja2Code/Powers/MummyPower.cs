@@ -37,7 +37,7 @@ public class MummyPower : LexNinja2Power, ISecondaryResourceHookListener
     private async Task ExecuteMummyEffect()
     {
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/JRMummy.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.JRMummy);
         await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
     }
 }

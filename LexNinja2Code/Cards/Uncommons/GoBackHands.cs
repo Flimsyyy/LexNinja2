@@ -23,7 +23,7 @@ public class GoBackHands()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/GoBackHands.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.GoBackHands);
         var isNinjutsu = Ninjutsu(play);
         foreach (var card in PileType.Discard.GetPile(Owner).Cards.Where(Filter).ToList())
         {

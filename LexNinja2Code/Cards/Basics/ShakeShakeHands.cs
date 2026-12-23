@@ -28,7 +28,7 @@ public class ShakeShakeHands()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/ShakeShakeHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ShakeShakeHand);
         var weakSelf = await CommonActions.ApplySelf<WeakPower>(choiceContext, this);
         if (weakSelf != null)
         {

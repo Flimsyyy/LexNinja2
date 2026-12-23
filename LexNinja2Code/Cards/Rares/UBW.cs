@@ -46,7 +46,7 @@ public class UBW()
         {
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/UBW.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.UBW);
         await NinjaAnim.TriggerCastAnim(this);
         var instance = NCombatRoom.Instance;
         instance?.CombatVfxContainer.AddChildSafely(NHellraiserVfx.Create(Owner.Creature)!);

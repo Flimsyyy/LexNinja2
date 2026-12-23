@@ -24,7 +24,7 @@ public class ColdCopper() : LexNinja2BaseCard(0, CardType.Skill, CardRarity.Toke
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/ColdCopper.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ColdCopper);
         await CommonActions.CardBlock(this, play);
     }
 

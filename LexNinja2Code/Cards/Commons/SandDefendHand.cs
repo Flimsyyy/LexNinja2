@@ -31,7 +31,7 @@ public class SandDefendHand()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/SandDefendHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.SandDefendHand);
         await CommonActions.CardBlock(this, play);
         if (!Ninjutsu(play))
         {

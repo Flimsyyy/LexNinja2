@@ -34,7 +34,7 @@ public class SnakeSwitch() : LexNinja2Card(0, CardType.Skill, CardRarity.Uncommo
         );
         foreach (var cardModel in cards)
         {
-            NinjaAudio.Play("res://LexNinja2/audio/SnakeSwitch.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.SnakeSwitch);
             var angrySnakeBite = CombatState?.CreateCard<AngrySnakeBite>(Owner);
             if (angrySnakeBite == null)
             {

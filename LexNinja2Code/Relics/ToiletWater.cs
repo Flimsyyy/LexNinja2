@@ -56,7 +56,7 @@ public class ToiletWater : LexNinja2Relic
         {
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/ToiletWater.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ToiletWater);
         Flash();
         await CardCmd.Exhaust(choiceContext, card);
         await CardPileCmd.Draw(choiceContext, Owner);

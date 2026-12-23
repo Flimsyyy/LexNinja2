@@ -120,6 +120,10 @@
     <None Include="LexNinja2/**" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="LexNinja2Code\Api\Patches\" />
+  </ItemGroup>
+
   <Target Name="GetGitVersion" BeforeTargets="GenerateVersionedManifest">
     <Exec
       Command="git describe --tags --long --match &quot;v*&quot; --always --dirty"

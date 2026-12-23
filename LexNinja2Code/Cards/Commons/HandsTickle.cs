@@ -36,7 +36,7 @@ public class HandsTickle()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/HandsTickle.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.HandsTickle);
         var hitCount = (int)((CalculatedVar)DynamicVars[CalculatedHits]).Calculate(play.Target);
         //因为没有CalculatedDamageVar，所以可以这样使用
         await CommonActions.CardAttack(this, play, hitCount: hitCount).Execute(choiceContext);

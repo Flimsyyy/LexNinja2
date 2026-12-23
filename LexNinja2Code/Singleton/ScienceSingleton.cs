@@ -3,13 +3,16 @@ using LexNinja2.LexNinja2Code.Api;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using STS2RitsuLib.Combat.SecondaryResources;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Models;
 
 namespace LexNinja2.LexNinja2Code.Singleton;
 
 [RegisterSingleton]
-public class ScienceSingleton() : HookedSingletonModel(HookType.Combat)
+public class ScienceSingleton()
+    : HookedSingletonModel(HookType.Combat),
+        ISecondaryResourceHookListener
 {
     public override bool TryModifyEnergyCostInCombat(
         CardModel card,
@@ -24,6 +27,7 @@ public class ScienceSingleton() : HookedSingletonModel(HookType.Combat)
             return false;
         }
         modifiedCost = originalCost - LexKela.Get(player);
+        card.InvokeEnergyCostChanged();
         return true;
     }
 

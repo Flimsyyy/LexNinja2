@@ -26,7 +26,7 @@ public class SariraRevive() : LexNinja2Card(0, CardType.Skill, CardRarity.Rare, 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/SariraRevive.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.SariraRevive);
         await LexKela.Gain(this);
         await CommonActions.Draw(this, choiceContext);
     }
@@ -52,7 +52,7 @@ public class SariraRevive() : LexNinja2Card(0, CardType.Skill, CardRarity.Rare, 
         }
         else if (Owner.GetRelicById(ModelDb.GetId<Sarira>()) == null)
         {
-            NinjaAudio.Play("res://LexNinja2/audio/SariraRevive.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.SariraRevive);
             await RelicCmd.Obtain(ModelDb.Relic<Sarira>().ToMutable(), Owner, Owner.Relics.Count);
             MainFile.Logger.Info("[SariraRevive] Granted Sarira relic after deck removal.");
         }

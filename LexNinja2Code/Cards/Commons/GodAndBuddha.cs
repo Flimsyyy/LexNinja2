@@ -27,7 +27,7 @@ public class GodAndBuddha()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/GodAndBuddha.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.GodAndBuddha);
         var food = CardFactory
             .GetDistinctForCombat(
                 Owner,

@@ -24,7 +24,7 @@ public class InfiniteSnakeBites()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/SheBuJin.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.SheBuJin);
         await CommonActions.ApplySelf<InfiniteSnakeBitesPower>(choiceContext, this);
     }
 

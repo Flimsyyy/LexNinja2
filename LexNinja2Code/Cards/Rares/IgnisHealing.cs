@@ -21,7 +21,7 @@ public class IgnisHealing() : LexNinja2Card(2, CardType.Power, CardRarity.Rare, 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/IgnisHealing.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.IgnisHealing);
         var heal = DynamicVars[Percent].BaseValue / 100 * Owner.Creature.MaxHp;
         await CreatureCmd.Heal(Owner.Creature, heal);
         await CommonActions.ApplySelf<IgnisHealingPower>(choiceContext, this);

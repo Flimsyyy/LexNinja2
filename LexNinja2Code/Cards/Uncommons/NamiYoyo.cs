@@ -26,7 +26,7 @@ public class NamiYoyo() : LexNinja2Card(4, CardType.Skill, CardRarity.Uncommon, 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/NamiYoyo.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.NamiYoyo);
         var instance = NCombatRoom.Instance;
         instance?.CombatVfxContainer.AddChildSafely(
             NBolasVfx.Create(Owner.Creature, play.Target!)!

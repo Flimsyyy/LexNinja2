@@ -31,7 +31,7 @@ public class WePeace()
         {
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/WePeace.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.WePeace);
         await CommonActions.ApplySelf<WePeacePower>(choiceContext, this);
         if (!Owner.HasPower<IntangiblePower>())
         {

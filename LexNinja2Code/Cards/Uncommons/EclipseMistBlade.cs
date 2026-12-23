@@ -28,7 +28,7 @@ public class EclipseMistBlade()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/EclipseMistBlade.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.EclipseMistBlade);
         await CommonActions.CardBlock(this, play);
         foreach (var card in GetCards().ToList())
         {

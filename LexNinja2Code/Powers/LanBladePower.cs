@@ -56,7 +56,7 @@ public class LanBladePower : LexNinja2SecondAmountPower
         }
         var baseAmount = amounts.Item1;
         var upgradedAmount = amounts.Item2;
-        NinjaAudio.Play("res://LexNinja2/audio/LanBlade.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.LanBlade);
         List<CardModel> cards = [];
         for (var i = 0; i < upgradedAmount; i++)
         {

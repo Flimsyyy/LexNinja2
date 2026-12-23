@@ -111,6 +111,8 @@
   "LEX_NINJA2_POWER_TWO_MONKS_POWER.description": "Gain an [gold]Extra Turn[/gold] played by a clone.",
   "LEX_NINJA2_POWER_TWO_MONKS_POWER.smartDescription": "Gain an [gold]Extra Turn[/gold] played by a clone.",
   "LEX_NINJA2_POWER_TWO_MONKS_POWER.title": "Arhat Clone",
+  "LEX_NINJA2_POWER_TWO_MONKS_POWER.cards_end": "Ah, no hand to play! No hand to play!",
+  "LEX_NINJA2_POWER_TWO_MONKS_POWER.no_enemy": "Ah, no enemy to play! No enemy to play!",
 
   "LEX_NINJA2_POWER_GET_ALL_HANDS_POWER.description": "Whenever you play a [gold]Handjutsu[/gold] card, draw 1 card and gain 1 [gold]Energy[/gold].",
   "LEX_NINJA2_POWER_GET_ALL_HANDS_POWER.smartDescription": "Whenever you play a [gold]Handjutsu[/gold] card, draw 1 card and gain 1 {energyPrefix:energyIcons(1)}.",

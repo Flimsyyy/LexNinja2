@@ -1,162 +1,279 @@
 using System.Collections.Generic;
 using System.Linq;
+using BaseLib.Audio;
 using Godot;
-using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Nodes;
 
 namespace LexNinja2.LexNinja2Code.Api;
 
+/// <summary>
+/// 统一使用 BaseLib 的 ModAudio 播放原始音频资源。
+/// 一次性音效直接交给 ModAudio，挂在 NRun 上随场景释放；循环音乐额外登记播放器，
+/// 用于循环重播、按路径停止和淡出。音量完全由 BaseLib ModAudio / 游戏总线管理。
+/// </summary>
 public static class NinjaAudio
 {
-    private static readonly Dictionary<string, AudioStream> Cache = new();
-    private static readonly Dictionary<string, List<AudioStreamPlayer>> ActivePlayers = new();
+    private const ulong SfxCooldownUsec = 20_000;
 
-    // 基础播放（音量）
-    public static void Play(string path, float volume = 1f)
+    private static readonly List<MusicVoice> MusicVoices = [];
+    private static readonly Dictionary<string, ModSound> MusicSounds = [];
+    private static readonly Dictionary<string, ulong> LastSfxPlayUsec = [];
+
+    private static SceneTree? _tree;
+    private static ulong _lastTickUsec;
+
+    private sealed class MusicVoice
     {
-        PlayInternal(path, volume, 1f, false);
+        public required string Key { get; init; }
+        public required AudioStreamPlayer Player { get; init; }
+        public required ulong StreamId { get; init; }
+        public float BaseVolumeDb { get; set; }
+        public bool Fading { get; set; }
+        public float FadeElapsed { get; set; }
+        public float FadeDuration { get; set; }
+        public float FadeStartFactor { get; set; } = 1f;
+        public float FadeFactor { get; set; } = 1f;
+        public float AppliedVolumeDb { get; set; } = float.NaN;
     }
 
-    // 可调音调播放
-    public static void Play(string path, float volume, float pitch)
+    // 基础播放（音量、音调）
+    public static void PlaySfx(string path, float volume = 1f, float pitch = 1f)
     {
-        PlayInternal(path, volume, pitch, false);
+        if (!NinjaConfig.IsEnableNinjaSfx() || IsInSfxCooldown(path))
+        {
+            return;
+        }
+
+        var player = ModAudio.PlaySound(
+            new ModSound(path, ModAudio.SoundType.Sfx),
+            volumeMult: volume,
+            basePitch: pitch,
+            targetNode: NRun.Instance
+        );
+        if (player == null || player.Stream == null)
+        {
+            MainFile.Logger.Warn($"NinjaAudio: failed to play '{path}'");
+        }
     }
 
-    // 循环播放（可调音量、音调）
-    public static void PlayLooped(string path, float volume = 0.5f, float pitch = 1f)
-    {
-        PlayInternal(path, volume, pitch, true);
-    }
-
-    private static void PlayInternal(string path, float volume, float pitch, bool loop)
+    // 循环播放音乐（可调音量、音调）
+    public static void PlayMusicLooped(string path, float volume = 0.5f, float pitch = 1f)
     {
         if (!NinjaConfig.IsEnableNinjaSfx())
         {
             return;
         }
-        volume *= SaveManager.Instance.SettingsSave.VolumeSfx;
-        if (!Cache.TryGetValue(path, out var stream))
+
+        // ModAudio 一次只保留一首 Music，并会拒绝同名音乐；先释放现有音乐播放器
+        foreach (var voice in MusicVoices.ToList())
         {
-            stream = GD.Load<AudioStream>(path);
-            if (stream != null)
-                Cache[path] = stream;
+            Release(voice);
         }
 
-        if (stream == null)
+        if (!MusicSounds.TryGetValue(path, out var music))
         {
-            GD.PrintErr($"Failed to load audio stream at path: {path}");
+            music = new ModSound(path, ModAudio.SoundType.Music);
+            MusicSounds[path] = music;
+        }
+
+        EnableLoop(music.GetOrLoadStream());
+
+        var player = ModAudio.PlaySoundInRun(music, volumeMult: volume, basePitch: pitch);
+        if (player == null || player.Stream == null)
+        {
+            MainFile.Logger.Warn($"NinjaAudio: failed to play music '{path}'");
             return;
         }
 
-        var player = new AudioStreamPlayer
-        {
-            Stream = stream,
-            VolumeDb = ToDb(volume),
-            PitchScale = pitch,
-            Autoplay = true,
-        };
-
-        var tree = Engine.GetMainLoop() as SceneTree;
-        tree?.Root.AddChild(player);
-
-        // 登记播放器以便停止
-        if (!ActivePlayers.ContainsKey(path))
-            ActivePlayers[path] = [];
-        ActivePlayers[path].Add(player);
-
-        if (loop)
-        {
-            // 循环播放：每次播放结束后重新播放
-            player.Finished += () =>
+        EnsureProcessHook();
+        MusicVoices.Add(
+            new MusicVoice
             {
-                if (GodotObject.IsInstanceValid(player) && !player.Playing)
-                    player.Play();
-            };
+                Key = path,
+                Player = player,
+                StreamId = player.Stream.GetInstanceId(),
+                BaseVolumeDb = player.VolumeDb,
+            }
+        );
+    }
+
+    private static bool IsInSfxCooldown(string path)
+    {
+        var now = Time.GetTicksUsec();
+        if (LastSfxPlayUsec.TryGetValue(path, out var last) && now - last < SfxCooldownUsec)
+        {
+            return true;
         }
-        else
+
+        LastSfxPlayUsec[path] = now;
+        return false;
+    }
+
+    private static void EnableLoop(AudioStream? stream)
+    {
+        switch (stream)
         {
-            // 非循环：播放完毕后自动清理
-            player.Finished += () =>
+            case AudioStreamMP3 mp3:
+                mp3.Loop = true;
+                break;
+            case AudioStreamOggVorbis ogg:
+                ogg.Loop = true;
+                break;
+            case AudioStreamWav wav:
+                wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+                break;
+        }
+    }
+
+    // 立即停止（只作用于 PlayMusic 播放的音乐）
+    public static void StopMusic(string path)
+    {
+        StopMusicInternal(path, 0f);
+    }
+
+    // 淡出停止（只作用于 PlayMusic 播放的音乐）
+    public static void StopMusic(string path, float fadeDuration)
+    {
+        StopMusicInternal(path, fadeDuration);
+    }
+
+    private static void StopMusicInternal(string path, float fadeDuration)
+    {
+        if (!NinjaConfig.IsEnableNinjaSfx())
+        {
+            return;
+        }
+
+        foreach (var voice in MusicVoices.Where(v => v.Key == path).ToList())
+        {
+            if (fadeDuration > 0f && IsVoiceCurrent(voice) && voice.Player.Playing)
             {
-                if (ActivePlayers.TryGetValue(path, out var list))
+                if (!voice.Fading)
                 {
-                    list.Remove(player);
-                    if (list.Count == 0)
-                        ActivePlayers.Remove(path);
+                    voice.BaseVolumeDb = voice.Player.VolumeDb;
                 }
-                player.QueueFree();
-            };
-        }
-    }
 
-    // 立即停止
-    public static void Stop(string path)
-    {
-        StopInternal(path, 0f);
-    }
-
-    // 淡出停止
-    public static void Stop(string path, float fadeDuration)
-    {
-        StopInternal(path, fadeDuration);
-    }
-
-    private static void StopInternal(string path, float fadeDuration)
-    {
-        if (!NinjaConfig.IsEnableNinjaSfx())
-        {
-            return;
-        }
-
-        if (!ActivePlayers.TryGetValue(path, out var list))
-            return;
-
-        foreach (var player in list.ToList())
-        {
-            if (fadeDuration > 0f)
-            {
-                var tween = player.CreateTween();
-                tween.TweenMethod(
-                    Callable.From<float>(v => player.VolumeDb = v),
-                    player.VolumeDb,
-                    -80f,
-                    fadeDuration
-                );
-                tween.TweenCallback(
-                    Callable.From(() =>
-                    {
-                        player.Stop();
-                        player.QueueFree();
-                    })
-                );
+                voice.Fading = true;
+                voice.FadeElapsed = 0f;
+                voice.FadeDuration = fadeDuration;
+                voice.FadeStartFactor = voice.FadeFactor;
+                voice.AppliedVolumeDb = float.NaN;
             }
             else
             {
-                player.Stop();
-                player.QueueFree();
+                Release(voice);
             }
         }
-        ActivePlayers.Remove(path);
     }
 
-    public static void StopAll(float fadeDuration = 0f)
+    public static void StopAllMusic(float fadeDuration = 0f)
     {
         if (!NinjaConfig.IsEnableNinjaSfx())
         {
             return;
         }
-        // 先取得所有正在播放的路径，避免遍历时修改字典
-        var paths = ActivePlayers.Keys.ToList();
-        foreach (var path in paths)
+
+        foreach (var key in MusicVoices.Select(v => v.Key).Distinct().ToList())
         {
-            Stop(path, fadeDuration);
+            StopMusicInternal(key, fadeDuration);
         }
+    }
+
+    private static void EnsureProcessHook()
+    {
+        if (_tree != null && GodotObject.IsInstanceValid(_tree))
+        {
+            return;
+        }
+
+        _tree = Engine.GetMainLoop() as SceneTree;
+        if (_tree != null)
+        {
+            _lastTickUsec = Time.GetTicksUsec();
+            _tree.ProcessFrame += OnProcessFrame;
+        }
+    }
+
+    private static void OnProcessFrame()
+    {
+        var now = Time.GetTicksUsec();
+        var delta = _lastTickUsec == 0 ? 0f : (now - _lastTickUsec) / 1_000_000f;
+        _lastTickUsec = now;
+
+        if (MusicVoices.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var voice in MusicVoices.ToList())
+        {
+            if (!IsVoiceCurrent(voice))
+            {
+                MusicVoices.Remove(voice);
+                continue;
+            }
+
+            if (voice.Fading)
+            {
+                voice.FadeElapsed += delta;
+                var t =
+                    voice.FadeDuration <= 0f
+                        ? 1f
+                        : Mathf.Clamp(voice.FadeElapsed / voice.FadeDuration, 0f, 1f);
+                voice.FadeFactor = voice.FadeStartFactor * (1f - t);
+                if (t >= 1f)
+                {
+                    Release(voice);
+                    continue;
+                }
+
+                ApplyFadeVolume(voice);
+                continue;
+            }
+
+            if (!voice.Player.Playing)
+            {
+                voice.Player.Play();
+            }
+        }
+    }
+
+    private static void ApplyFadeVolume(MusicVoice voice)
+    {
+        var targetDb = voice.BaseVolumeDb + ToDb(voice.FadeFactor);
+        if (Mathf.Abs(targetDb - voice.AppliedVolumeDb) <= 0.01f)
+        {
+            return;
+        }
+
+        voice.Player.VolumeDb = targetDb;
+        voice.AppliedVolumeDb = targetDb;
+    }
+
+    private static bool IsVoiceCurrent(MusicVoice voice)
+    {
+        if (!GodotObject.IsInstanceValid(voice.Player) || !voice.Player.IsInsideTree())
+        {
+            return false;
+        }
+
+        var stream = voice.Player.Stream;
+        return stream != null && stream.GetInstanceId() == voice.StreamId;
+    }
+
+    private static void Release(MusicVoice voice)
+    {
+        if (IsVoiceCurrent(voice))
+        {
+            voice.Player.Stop();
+            voice.Player.GetParent()?.RemoveChildSafely(voice.Player);
+        }
+        MusicVoices.Remove(voice);
     }
 
     private static float ToDb(float volume)
     {
-        if (volume <= 0f)
-            return -80f;
-        return Mathf.LinearToDb(volume);
+        return volume <= 0f ? -80f : Mathf.LinearToDb(volume);
     }
 }

@@ -11,8 +11,10 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace LexNinja2.LexNinja2Code.Powers;
 
@@ -66,11 +68,26 @@ public class TwoMonksPower : LexNinja2Power
             return;
         }
         var combatState = player.Creature.CombatState;
+        if (combatState == null)
+        {
+            return;
+        }
         Flash();
+        if (combatState.HittableEnemies.Count == 0)
+        {
+            TalkCmd.Play(
+                new LocString("powers", "LEX_NINJA2_POWER_TWO_MONKS_POWER.no_enemy"),
+                Owner,
+                VfxColor.Black,
+                VfxDuration.Standard
+            );
+            NinjaAudio.PlaySfx(NinjaAudioPaths.NoHand);
+            await PowerCmd.Remove(this);
+            return;
+        }
         using (NinjaCompatibility.PushSelector(Owner.Player, new VakuuCardSelector()))
         {
-            int cardsPlayed;
-            for (cardsPlayed = 0; cardsPlayed < 30; cardsPlayed++)
+            for (var cardsPlayed = 0; cardsPlayed < 30; cardsPlayed++)
             {
                 if (CombatManager.Instance.IsOverOrEnding)
                 {
@@ -86,14 +103,17 @@ public class TwoMonksPower : LexNinja2Power
                 {
                     break;
                 }
-                var target = GetTarget(card, combatState!);
+                var target = GetTarget(card, combatState);
                 await card.SpendResources();
                 await CardCmd.AutoPlay(choiceContext, card, target, skipXCapture: true);
             }
-            if (cardsPlayed == 0)
-            {
-                return;
-            }
+            TalkCmd.Play(
+                new LocString("powers", "LEX_NINJA2_POWER_TWO_MONKS_POWER.cards_end"),
+                Owner,
+                VfxColor.Black,
+                VfxDuration.Standard
+            );
+            NinjaAudio.PlaySfx(NinjaAudioPaths.NoHand);
             PlayerCmd.EndTurn(Owner.Player, false);
         }
     }

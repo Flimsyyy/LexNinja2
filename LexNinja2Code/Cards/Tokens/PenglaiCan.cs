@@ -23,7 +23,7 @@ public class PenglaiCan() : LexNinja2BaseCard(0, CardType.Skill, CardRarity.Toke
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/PenglaiCan.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.PenglaiCan);
         var cards = await CommonActions.SelectCards(
             this,
             SelectionScreenPrompt,

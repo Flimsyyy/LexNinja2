@@ -28,7 +28,7 @@ public class MosquitoHand()
         {
             return Task.CompletedTask;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/Mosquito2.mp3", 0.4f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Mosquito2, 0.4f);
         return Task.CompletedTask;
     }
 
@@ -42,7 +42,7 @@ public class MosquitoHand()
     //     {
     //         return Task.CompletedTask;
     //     }
-    //     NinjaAudio.Play("res://LexNinja2/audio/MosquitoHand.mp3");
+    //     NinjaAudio.Play(NinjaAudioPaths.MosquitoHand);
     //     return Task.CompletedTask;
     // }
 
@@ -50,9 +50,9 @@ public class MosquitoHand()
     {
         if (room is not CombatRoom)
             return;
-        NinjaAudio.Play("res://LexNinja2/audio/MosquitoHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.MosquitoHand);
         await Cmd.Wait(0.5f);
-        NinjaAudio.Play("res://LexNinja2/audio/Mosquito2.mp3", 0.4f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Mosquito2, 0.4f);
     }
 
     public override string CustomPortraitPath => $"MosquitoHand_p.png".BigCardImagePath();

@@ -111,6 +111,8 @@
   "LEX_NINJA2_POWER_TWO_MONKS_POWER.description": "获得被分身接管的[gold]额外回合[/gold]。",
   "LEX_NINJA2_POWER_TWO_MONKS_POWER.smartDescription": "获得被分身接管的[gold]额外回合[/gold]。",
   "LEX_NINJA2_POWER_TWO_MONKS_POWER.title": "罗汉分身",
+  "LEX_NINJA2_POWER_TWO_MONKS_POWER.cards_end" : "啊没手使啊没手使",
+  "LEX_NINJA2_POWER_TWO_MONKS_POWER.no_enemy" : "啊没兽使啊没兽使",
 
   "LEX_NINJA2_POWER_GET_ALL_HANDS_POWER.description": "你在这个回合内每打出一张[gold]手系忍术[/gold]牌，抽1张牌，获得1点[gold]能量[/gold]。",
   "LEX_NINJA2_POWER_GET_ALL_HANDS_POWER.smartDescription": "你在这个回合内每打出一张[gold]手系忍术[/gold]牌，抽1张牌，获得1点{energyPrefix:energyIcons(1)}。",

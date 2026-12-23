@@ -25,7 +25,7 @@ public class Lizhi() : LexNinja2BaseCard(0, CardType.Skill, CardRarity.Token, Ta
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/Lizhi.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Lizhi);
         await CommonActions.Apply<WeakPower>(choiceContext, this, play);
         await CommonActions.Apply<VulnerablePower>(choiceContext, this, play);
     }

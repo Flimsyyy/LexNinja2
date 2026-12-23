@@ -23,9 +23,9 @@ public class HengheShui() : LexNinja2Card(1, CardType.Skill, CardRarity.Rare, Ta
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/HengheShui.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.HengheShui);
         await Cmd.Wait(1.5f);
-        NinjaAudio.Play("res://LexNinja2/audio/ASan.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ASan);
         var healPoint = Owner.RunState.Rng.CombatEnergyCosts.NextInt(DynamicVars.Heal.IntValue);
         var poisonPoint = Owner.RunState.Rng.CombatEnergyCosts.NextInt(
             DynamicVars.Power<PoisonPower>().IntValue

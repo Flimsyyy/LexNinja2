@@ -21,7 +21,7 @@ public class FourNightsLightning()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/FourNightsLightning.mp3", 1.5f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.FourNightsLightning, 1.5f);
         await NinjaAnim.TriggerCastAnim(this);
         await Cmd.Wait(0.5f);
         decimal repeatCount = 1;

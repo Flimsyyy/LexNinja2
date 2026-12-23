@@ -42,8 +42,7 @@ public sealed class TheSpectre : ModEventTemplate
     // 事件开始前的逻辑。这里是禁止玩家移除药水
     protected override Task BeforeEventStarted(bool isPreFinished)
     {
-        NinjaAudio.Stop("res://LexNinja2/audio/TheSpectre.mp3", 10f);
-        NinjaAudio.PlayLooped("res://LexNinja2/audio/TheSpectre.mp3", 0.25f);
+        NinjaAudio.PlayMusicLooped(NinjaAudioPaths.TheSpectre, 0.25f);
         return Task.CompletedTask;
     }
 
@@ -51,7 +50,7 @@ public sealed class TheSpectre : ModEventTemplate
     protected override void OnEventFinished()
     {
         Owner!.CanUseOrRemovePotions = true;
-        NinjaAudio.Stop("res://LexNinja2/audio/TheSpectre.mp3", 15f);
+        NinjaAudio.StopMusic(NinjaAudioPaths.TheSpectre, 15f);
     }
 
     // 生成事件初始选项。这里是两个选项：失去生命值或者失去金币，然后进入选择奖励阶段
@@ -73,8 +72,8 @@ public sealed class TheSpectre : ModEventTemplate
 
     private async Task TakeTheKitten()
     {
-        // NinjaAudio.Stop("res://LexNinja2/audio/TheSpectre.mp3",15f);
-        NinjaAudio.Play("res://LexNinja2/audio/ISeeYou.mp3");
+        // NinjaAudio.Stop(NinjaAudioPaths.TheSpectre,15f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ISeeYou);
         CardCmd.PreviewCardPileAdd(
             await CardPileCmd.Add(Owner!.RunState.CreateCard<ISeeYou>(base.Owner), PileType.Deck)
         );
@@ -83,8 +82,8 @@ public sealed class TheSpectre : ModEventTemplate
 
     private async Task StopPostingThis()
     {
-        NinjaAudio.Stop("res://LexNinja2/audio/TheSpectre.mp3", 15f);
-        NinjaAudio.Play("res://LexNinja2/audio/ICantImagine.mp3");
+        NinjaAudio.StopMusic(NinjaAudioPaths.TheSpectre, 15f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ICantImagine);
         CardCmd.PreviewCardPileAdd(
             await CardPileCmd.Add(Owner!.RunState.CreateCard<Impatience>(base.Owner), PileType.Deck)
         );
@@ -93,7 +92,7 @@ public sealed class TheSpectre : ModEventTemplate
 
     // public override Task AfterRoomEntered(AbstractRoom room)
     // {
-    //     NinjaAudio.Stop("res://LexNinja2/audio/TheSpectre.mp3",10f);
+    //     NinjaAudio.Stop(NinjaAudioPaths.TheSpectre,10f);
     //     return Task.CompletedTask;
     // }
 }

@@ -29,7 +29,7 @@ public class DimDeadTree : LexNinja2Relic
         if (side != Owner.Creature.Side)
             return;
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/DimDeadTree.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.DimDeadTree);
         await PowerCmd.Apply<FreeNinjutsuPower>(
             new ThrowingPlayerChoiceContext(),
             Owner.Creature,

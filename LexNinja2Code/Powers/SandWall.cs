@@ -30,11 +30,11 @@ public class SandWall : LexNinja2Power
         await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
         if (Owner.HasPower<BuildSandWallPower>())
         {
-            NinjaAudio.Play("res://LexNinja2/audio/BigSandWall.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.BigSandWall);
             await PowerCmd.Apply<SandWall>(choiceContext, Owner, -1, Owner, null);
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/SandWall.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.SandWall);
         await PowerCmd.Apply<SandWall>(choiceContext, Owner, -(Amount / 2), Owner, null);
     }
 }

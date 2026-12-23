@@ -41,13 +41,13 @@ public class TakeYourHeart()
     {
         if (!IsEnoughDebuff(play.Target!) || !Ninjutsu(play))
         {
-            NinjaAudio.Play("res://LexNinja2/audio/Hia.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.Hia);
             await CommonActions
                 .CardAttack(this, play, vfx: "vfx/vfx_molten_fist", tmpSfx: "blunt_attack.mp3")
                 .Execute(choiceContext);
             return;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/TakeYourHeart.mp3", 0.25f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.TakeYourHeart, 0.25f);
         var instance = NCombatRoom.Instance;
         await NinjaAnim.TriggerCastAnim(this);
         for (var i = 0; i < 3; i++)

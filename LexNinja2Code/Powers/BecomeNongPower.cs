@@ -36,29 +36,18 @@ public class BecomeNongPower : LexNinja2Power
         if (GetInternalData<Data>().SelectedCard == null)
             return;
         Flash();
-        NinjaAudio.Play("res://LexNinja2/audio/BecomeNong.mp3", 1);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BecomeNong, 1);
         await Cmd.Wait(1f);
-        NinjaAudio.Play("res://LexNinja2/audio/BingBong.mp3", 0.3f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BingBong, 0.3f);
         var card = GetInternalData<Data>().SelectedCard;
         if (card == null)
             return;
 
-        if (Owner.CombatState!.RunState.Players.Count > 1)
-        {
-            //清除卡牌上多余的信息
-            var cardToClone = CardModel.FromSerializable(card.ToSerializable());
-            for (var i = 0; i < Amount; i++)
-            {
-                var cardModel = Owner.Player!.RunState.CloneCard(cardToClone);
-                cardModel.Owner = Owner.Player!;
-                CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(cardModel, PileType.Deck));
-            }
-            return;
-        }
-
+        var cardToClone = CardModel.FromSerializable(card.ToSerializable());
         for (var i = 0; i < Amount; i++)
         {
-            var cardModel = Owner.Player!.RunState.CloneCard(card);
+            var cardModel = Owner.Player!.RunState.CloneCard(cardToClone);
+            cardModel.Owner = Owner.Player;
             CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(cardModel, PileType.Deck));
         }
     }

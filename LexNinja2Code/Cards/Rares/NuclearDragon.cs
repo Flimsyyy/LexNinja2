@@ -20,7 +20,7 @@ public class NuclearDragon() : LexNinja2Card(1, CardType.Power, CardRarity.Rare,
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/NuclearDragon.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.NuclearDragon);
         await CommonActions.ApplySelf<NuclearDragonPower>(choiceContext, this);
     }
 

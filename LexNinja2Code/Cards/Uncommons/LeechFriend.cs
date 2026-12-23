@@ -31,7 +31,7 @@ public class LeechFriend()
     {
         if (play.Target!.HasPower<WeakPower>())
         {
-            NinjaAudio.Play("res://LexNinja2/audio/LeechFriend.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.LeechFriend);
             await CommonActions.ApplySelf<StrengthPower>(choiceContext, this);
             await CommonActions.ApplySelf<DexterityPower>(choiceContext, this);
             await PowerCmd.Apply<StrengthPower>(

@@ -72,7 +72,7 @@ public class BurningBlade()
         {
             return Task.CompletedTask;
         }
-        NinjaAudio.Play("res://LexNinja2/audio/OverBurningBlade.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.OverBurningBlade);
         return Task.CompletedTask;
     }
 }

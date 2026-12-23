@@ -20,7 +20,7 @@ public class HeavenCross() : LexNinja2Card(2, CardType.Power, CardRarity.Uncommo
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/HeavenCross.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.HeavenCross);
         await CommonActions.ApplySelf<HeavenCrossPower>(choiceContext, this);
     }
 

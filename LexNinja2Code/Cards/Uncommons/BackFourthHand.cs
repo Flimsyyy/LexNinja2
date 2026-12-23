@@ -24,7 +24,7 @@ public class BackFourthHand()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/BackFourthHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BackFourthHand);
         await NinjaAnim.TriggerCastAnim(this);
         await CommonActions.CardBlock(this, play);
         var selectCount = Math.Min(

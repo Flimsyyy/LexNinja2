@@ -31,7 +31,7 @@ public class BlackZiCannon()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/BlackZiCannon.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BlackZiCannon);
         var creatureNode = NCombatRoom.Instance?.GetCreatureNode(play.Target);
         if (creatureNode != null)
         {

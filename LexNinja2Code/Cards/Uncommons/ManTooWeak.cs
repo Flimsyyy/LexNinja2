@@ -27,7 +27,7 @@ public class ManTooWeak() : LexNinja2Card(2, CardType.Power, CardRarity.Uncommon
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/ManTooWeak.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ManTooWeak);
         await CommonActions.ApplySelf<StrengthPower>(choiceContext, this);
         await CommonActions.ApplySelf<DexterityPower>(choiceContext, this);
         await CommonActions.ApplySelf<ManTooWeakPower>(choiceContext, this);

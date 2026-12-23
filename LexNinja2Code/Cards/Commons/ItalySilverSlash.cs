@@ -25,7 +25,7 @@ public class ItalySilverSlash()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/ItalySilverSlash.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ItalySilverSlash);
         await Cmd.Wait(0.5f);
         await CommonActions
             .CardAttack(

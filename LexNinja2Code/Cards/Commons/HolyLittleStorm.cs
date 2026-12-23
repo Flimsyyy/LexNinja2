@@ -34,7 +34,7 @@ public class HolyLittleStorm()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.Play("res://LexNinja2/audio/HolyLittleStorm.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.HolyLittleStorm);
         await Cmd.Wait(1f);
         var hitCount = ResolveLexkelaXValue(play) + 1;
         await CommonActions
@@ -72,7 +72,7 @@ public class HolyLittleStorm()
         }
         if (cardSource == this)
         {
-            NinjaAudio.Play("res://LexNinja2/audio/YEEART.mp3", 0.5f);
+            NinjaAudio.PlaySfx(NinjaAudioPaths.YEEART, 0.5f);
         }
         return Task.CompletedTask;
     }
