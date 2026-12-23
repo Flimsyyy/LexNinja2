@@ -41,6 +41,7 @@
 
   "LEX_NINJA2_CARD_MAMBA_MISSILE.description": "Deal {Damage:diff()} damage to a random enemy {Repeat:diff()} times.",
   "LEX_NINJA2_CARD_MAMBA_MISSILE.title": "Mamba Missile",
+  "LEX_NINJA2_CARD_MAMBA_MISSILE.mamba_out": "Mamba Out!",
 
   "LEX_NINJA2_CARD_COMET_CORRUPTED_STAR.description": "If you have more than 2 {lexKelaIcon:secondaryResourceIcons(1)}, spend {lexKelaIcon:secondaryResourceIcons(1)} and gain {Energy:energyIcons()}.\nOtherwise, gain {Kela:secondaryResourceIcons()}.",
   "LEX_NINJA2_CARD_COMET_CORRUPTED_STAR.title": "Tarnished Comet",
@@ -318,5 +319,11 @@
   "LEX_NINJA2_CARD_MOSQUITO_HAND.title": "Mosquito Hand",
 
   "LEX_NINJA2_CARD_TRUE_LEECH_FRIEND.description": "This turn, drain {Leech:diff()} [gold]Strength[/gold] from an ally who played fewer cards than you this turn.",
-  "LEX_NINJA2_CARD_TRUE_LEECH_FRIEND.title": "Backstabbing Drain"
+  "LEX_NINJA2_CARD_TRUE_LEECH_FRIEND.title": "Backstabbing Drain",
+  
+  "LEX_NINJA2_CARD_FLASH_SLASH.description": "",
+  "LEX_NINJA2_CARD_FLASH_SLASH.title": "",
+  
+  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.description": "",
+  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.title": ""
 }

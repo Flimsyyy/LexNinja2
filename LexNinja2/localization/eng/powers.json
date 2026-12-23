@@ -152,5 +152,9 @@
 
   "LEX_NINJA2_POWER_NO_LEXKELA_POWER.description": "Cannot gain [gold]Lexkra[/gold] for [blue]1[/blue] turn.",
   "LEX_NINJA2_POWER_NO_LEXKELA_POWER.smartDescription": "Cannot gain {lexKelaIcon:secondaryResourceIcons(1)} for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
-  "LEX_NINJA2_POWER_NO_LEXKELA_POWER.title": "Cannot Gain Lexkra"
+  "LEX_NINJA2_POWER_NO_LEXKELA_POWER.title": "Cannot Gain Lexkra",
+  
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.description": "",
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.smartDescription": "",
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.title": ""
 }
