@@ -44,7 +44,7 @@ public class WaterSandStorm()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/WaterSandStorm.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.WaterSandStorm);
         if (Ninjutsu(play))
         {
             await CommonActions.ApplySelf<SandWall>(choiceContext, this);

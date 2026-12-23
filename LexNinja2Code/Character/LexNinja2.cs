@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Godot;
+using LexNinja2.LexNinja2Code.Api;
 using LexNinja2.LexNinja2Code.Api.Extensions;
 using LexNinja2.LexNinja2Code.Api.Interface;
 using MegaCrit.Sts2.Core.Entities.Characters;
@@ -50,8 +51,8 @@ public class LexNinja2
                     MapMarkerPath: "map_marker_char_name.png".CharacterUiPath()
                 ),
                 Audio: new CharacterAudioAssetSet(
-                    DeathSfx: "res://LexNinja2/audio/Cry.mp3",
-                    CharacterSelectSfx: "res://LexNinja2/audio/pick.mp3",
+                    DeathSfx: NinjaAudioPaths.Cry,
+                    CharacterSelectSfx: NinjaAudioPaths.Pick,
                     CharacterTransitionSfx: "event:/sfx/ui/wipe_ironclad"
                 ),
                 Multiplayer: new CharacterMultiplayerAssetSet(

@@ -70,13 +70,13 @@ public class AlanWalkerPower : LexNinja2Power
     {
         if (creature != Owner)
             return Task.CompletedTask;
-        NinjaAudio.StopMusic("res://LexNinja2/audio/Faded.mp3", 5f);
+        NinjaAudio.StopMusic(NinjaAudioPaths.Faded, 5f);
         return Task.CompletedTask;
     }
 
     public override Task AfterCombatEnd(CombatRoom room)
     {
-        NinjaAudio.StopMusic("res://LexNinja2/audio/Faded.mp3", 12f);
+        NinjaAudio.StopMusic(NinjaAudioPaths.Faded, 12f);
         return Task.CompletedTask;
     }
 }

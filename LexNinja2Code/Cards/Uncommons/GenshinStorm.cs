@@ -29,7 +29,7 @@ public class GenshinStorm()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/GenshinStorm.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.GenshinStorm);
         IEnumerable<Creature> players =
             from c in CombatState?.GetTeammatesOf(Owner.Creature)
             where c is { IsAlive: true, IsPlayer: true }

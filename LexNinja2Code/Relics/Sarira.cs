@@ -51,7 +51,7 @@ public class Sarira : LexNinja2Relic
     {
         Flash();
         WasUsed = true;
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/SariraRevive.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.SariraRevive);
         await CreatureCmd.Heal(
             creature,
             Math.Max(1M, creature.MaxHp * (DynamicVars.Heal.BaseValue / 100M))

@@ -23,7 +23,7 @@ public class PlayHearthStone()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/PlayHearthStone.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.PlayHearthStone);
         await CommonActions.CardBlock(this, play);
     }
 

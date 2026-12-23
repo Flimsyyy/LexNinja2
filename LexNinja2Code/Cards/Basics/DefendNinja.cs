@@ -21,7 +21,7 @@ public class DefendNinja() : LexNinja2Card(1, CardType.Skill, CardRarity.Basic, 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/nandesu.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Nandesu);
         await CommonActions.CardBlock(this, play);
     }
 

@@ -81,7 +81,7 @@ public class TwoMonksPower : LexNinja2Power
                 VfxColor.Black,
                 VfxDuration.Standard
             );
-            NinjaAudio.PlaySfx("res://LexNinja2/audio/NoHand.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.NoHand);
             await PowerCmd.Remove(this);
             return;
         }
@@ -113,7 +113,7 @@ public class TwoMonksPower : LexNinja2Power
                 VfxColor.Black,
                 VfxDuration.Standard
             );
-            NinjaAudio.PlaySfx("res://LexNinja2/audio/NoHand.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.NoHand);
             PlayerCmd.EndTurn(Owner.Player, false);
         }
     }

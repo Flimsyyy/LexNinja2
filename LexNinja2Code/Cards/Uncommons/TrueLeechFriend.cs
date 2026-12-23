@@ -34,7 +34,7 @@ public class TrueLeechFriend()
         {
             return;
         }
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/LeechFriend.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.LeechFriend);
         await PowerCmd.Apply<FlexPotionPower>(
             choiceContext,
             Owner.Creature,

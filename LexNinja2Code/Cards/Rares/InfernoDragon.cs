@@ -22,7 +22,7 @@ public class InfernoDragon() : LexNinja2Card(5, CardType.Power, CardRarity.Rare,
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/InfernoDragon.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.InfernoDragon);
         await CommonActions.ApplySelf<InfernoDragonPower>(choiceContext, this);
     }
 

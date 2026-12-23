@@ -32,7 +32,7 @@ public class GetPeopleTax()
     {
         if (Ninjutsu(play))
         {
-            NinjaAudio.PlaySfx("res://LexNinja2/audio/GetPeopleTax.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.GetPeopleTax);
             var monsterPos = new Vector2?();
             foreach (var enemy in CombatState!.HittableEnemies)
             {

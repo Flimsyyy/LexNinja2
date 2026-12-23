@@ -34,7 +34,7 @@ public class ManYuDian : ModEventTemplate
 
     protected override Task BeforeEventStarted(bool isPreFinished)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/ManyuDian.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ManyuDian);
         return Task.CompletedTask;
     }
 
@@ -57,7 +57,7 @@ public class ManYuDian : ModEventTemplate
 
     private async Task YuanShen()
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/YuanShen.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.YuanShen);
         await PlayerCmd.LoseGold(DynamicVars.Gold.BaseValue, Owner!);
         CardCmd.PreviewCardPileAdd(
             await CardPileCmd.Add(Owner!.RunState.CreateCard<PrimalForce>(Owner), PileType.Deck)
@@ -68,7 +68,7 @@ public class ManYuDian : ModEventTemplate
 
     private async Task ManYu()
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/KillFor500.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.KillFor500);
         await RelicCmd.Obtain<ToiletWater>(Owner!);
         FightPage();
     }
@@ -97,9 +97,9 @@ public class ManYuDian : ModEventTemplate
 
     private async Task Leave()
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/MosquitoHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.MosquitoHand);
         await Cmd.Wait(0.5f);
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Mosquito2.mp3", 0.4f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Mosquito2, 0.4f);
         CardCmd.PreviewCardPileAdd(
             await CardPileCmd.Add(Owner!.RunState.CreateCard<MosquitoHand>(Owner), PileType.Deck)
         );

@@ -50,7 +50,7 @@ public class ShenWeiPower : LexNinja2Power
         {
             return;
         }
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/ShenWei.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ShenWei);
         Flash();
         await PowerCmd.Apply<IntangiblePower>(
             new ThrowingPlayerChoiceContext(),

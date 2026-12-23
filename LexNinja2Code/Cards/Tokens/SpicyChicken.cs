@@ -25,7 +25,7 @@ public class SpicyChicken()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/SpicyChicken.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.SpicyChicken);
         await CommonActions.ApplySelf<FlexPotionPower>(choiceContext, this);
     }
 

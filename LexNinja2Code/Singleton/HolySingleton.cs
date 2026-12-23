@@ -35,7 +35,7 @@ public class HolySingleton() : HookedSingletonModel(HookType.Combat)
 
         if (cardSource.Tags.Contains(NinjaTags.Holy))
         {
-            NinjaAudio.PlaySfx("res://LexNinja2/audio/YEEART.mp3", 0.5f);
+            NinjaAudio.PlaySfx(NinjaAudioPaths.YEEART, 0.5f);
         }
 
         return Task.CompletedTask;

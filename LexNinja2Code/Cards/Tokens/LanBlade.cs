@@ -23,7 +23,7 @@ public class LanBlade()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/YiCut.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.YiCut);
         await CommonActions.CardAttack(this, play).Execute(choiceContext);
     }
 

@@ -24,7 +24,7 @@ public class IRepresentShinobi()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/IRepresentShinobi.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.IRepresentShinobi);
         await CommonActions.ApplySelf<IRepresentShinobiPower>(
             choiceContext,
             this,

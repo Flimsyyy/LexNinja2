@@ -26,7 +26,7 @@ public class CometCorruptedStar()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/CometCorruptedStar.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.CometCorruptedStar);
         var kela = LexKela.Get(Owner);
         if (kela > 2)
         {

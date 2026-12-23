@@ -25,7 +25,7 @@ public class Pain : LexNinja2Power
         CardModel? cardSource
     )
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Painful.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Painful);
     }
 
     public override Task AfterDamageReceived(
@@ -40,7 +40,7 @@ public class Pain : LexNinja2Power
         if (target != Owner || result.UnblockedDamage <= 0)
             return Task.CompletedTask;
         Flash();
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Pain.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Pain);
         return Task.CompletedTask;
     }
 }

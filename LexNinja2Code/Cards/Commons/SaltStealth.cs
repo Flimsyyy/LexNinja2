@@ -22,7 +22,7 @@ public class SaltStealth() : LexNinja2Card(1, CardType.Skill, CardRarity.Common,
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Salt.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Salt);
         await CommonActions.CardBlock(this, play);
         var selectedCard = await CommonActions.SelectSingleCard(
             this,

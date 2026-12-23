@@ -28,7 +28,7 @@ public class ReaperHand : LexNinja2Relic
         }
         if (NinjaHelper.IsHandRenShu(cardPlay.Card))
         {
-            NinjaAudio.PlaySfx("res://LexNinja2/audio/DeathHand.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.DeathHand);
             await OstyCmd.Summon(context, Owner, DynamicVars.Summon.BaseValue, this);
         }
     }

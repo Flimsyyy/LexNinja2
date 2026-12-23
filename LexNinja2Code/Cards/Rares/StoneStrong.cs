@@ -29,7 +29,7 @@ public class StoneStrong()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/StoneStrong.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.StoneStrong);
         await CommonActions.ApplySelf<StoneStrongPower>(choiceContext, this);
         if (!Ninjutsu(play))
         {

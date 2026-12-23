@@ -22,7 +22,7 @@ public class DragonPunch()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/DragonPunch.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.DragonPunch);
         await CommonActions
             .CardAttack(this, play, vfx: "vfx/vfx_thrash", tmpSfx: "blunt_attack.mp3")
             .Execute(choiceContext);

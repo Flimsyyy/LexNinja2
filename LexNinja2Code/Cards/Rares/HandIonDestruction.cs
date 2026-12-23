@@ -29,7 +29,7 @@ public class HandIonDestruction()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/HandIonDestruction.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.HandIonDestruction);
         await Cmd.Wait(1.2f);
 
         var sideCenterFloor = VfxCmd.GetSideCenterFloor(CombatSide.Enemy, CombatState!);

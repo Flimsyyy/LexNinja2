@@ -32,7 +32,7 @@ public class BlackDragonHand()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/BlackDragonHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BlackDragonHand);
         await CommonActions.Apply<WeakPower>(choiceContext, this, play);
         if (play.Target!.HasPower<IntangiblePower>())
         {

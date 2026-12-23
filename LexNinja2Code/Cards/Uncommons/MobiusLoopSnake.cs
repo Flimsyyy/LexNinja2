@@ -27,8 +27,8 @@ public class MobiusLoopSnake()
         {
             return;
         }
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/MobiusLoopSnake.mp3");
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Mobius.mp3", 0.15f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.MobiusLoopSnake);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Mobius, 0.15f);
         await Cmd.Wait(1f);
         await CardCmd.AutoPlay(choiceContext, card.CreateDupe(Owner), null);
     }

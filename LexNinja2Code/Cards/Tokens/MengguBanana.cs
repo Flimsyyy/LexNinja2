@@ -23,7 +23,7 @@ public class MengguBanana()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/MengguBanana.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.MengguBanana);
         await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
     }
 

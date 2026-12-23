@@ -20,7 +20,7 @@ public class Turbine() : LexNinja2Card(5, CardType.Power, CardRarity.Uncommon, T
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Turbine.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Turbine);
         await CommonActions.ApplySelf<TurbinePower>(choiceContext, this);
     }
 

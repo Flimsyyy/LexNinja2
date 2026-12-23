@@ -55,7 +55,7 @@ public class BladeDefencePower : LexNinja2SecondAmountPower
             || !result.WasFullyBlocked
         )
             return;
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/BladeDefence.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BladeDefence);
         await LexKela.Gain(Owner.Player!, DynamicVars.LexKela().IntValue, this);
     }
 

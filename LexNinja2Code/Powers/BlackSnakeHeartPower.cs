@@ -38,7 +38,7 @@ public class BlackSnakeHeartPower : LexNinja2Power
         var lastCard = GetInternalData<Data>().LastCard;
         if (lastCard != null && currentCard.GetType() == lastCard.GetType())
         {
-            NinjaAudio.PlaySfx("res://LexNinja2/audio/BlackSnakeHeart.mp3");
+            NinjaAudio.PlaySfx(NinjaAudioPaths.BlackSnakeHeart);
             await CardCmd.Exhaust(context, cardPlay.Card);
             await PowerCmd.Apply<IntangiblePower>(context, Owner, Amount, Owner, null);
         }

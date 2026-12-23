@@ -27,7 +27,7 @@ public class MambaMissile()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/MambaMissile.mp3", 1.5f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.MambaMissile, 1.5f);
         await Cmd.Wait(0.5f);
         await CommonActions
             .CardAttack(
@@ -44,11 +44,11 @@ public class MambaMissile()
             if (enemy.HasPower<SoarPower>())
             {
                 await PowerCmd.Remove<SoarPower>(enemy);
-                NinjaAudio.PlaySfx("res://LexNinja2/audio/MambaOut.mp3");
+                NinjaAudio.PlaySfx(NinjaAudioPaths.MambaOut);
             }
             if (enemy.HasPower<FlutterPower>())
             {
-                NinjaAudio.PlaySfx("res://LexNinja2/audio/MambaOut.mp3");
+                NinjaAudio.PlaySfx(NinjaAudioPaths.MambaOut);
             }
         }
     }
@@ -77,7 +77,7 @@ public class MambaMissile()
         }
         if (cardSource == this)
         {
-            NinjaAudio.PlaySfx("res://LexNinja2/audio/Man!.mp3", 0.5f);
+            NinjaAudio.PlaySfx(NinjaAudioPaths.Man, 0.5f);
         }
         else
         {

@@ -35,7 +35,7 @@ public class ReaperFlameBlade()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/DeadBurningBladeSmog.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.DeadBurningBladeSmog);
         if (!NinjaConfig.IsChallengeMode())
         {
             await CommonActions.ApplySelf<IntangiblePower>(choiceContext, this);

@@ -29,6 +29,6 @@ public class ManTooWeakPower : LexNinja2Power
             return;
         await LexKela.Lose(Owner.Player, Amount, this);
         Flash();
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/ManTooWeak.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ManTooWeak);
     }
 }

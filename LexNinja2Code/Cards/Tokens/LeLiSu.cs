@@ -22,7 +22,7 @@ public class LeLiSu() : LexNinja2BaseCard(0, CardType.Skill, CardRarity.Token, T
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/LeLiSu.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.LeLiSu);
         await CommonActions.Draw(this, choiceContext);
     }
 

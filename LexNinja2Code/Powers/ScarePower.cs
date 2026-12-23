@@ -34,7 +34,7 @@ public class ScarePower : LexNinja2Power
         {
             return;
         }
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/吓我一跳释放忍术.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.ScareCastJutsu);
         var cards = GetNinjutsuCards(Owner.Player);
         for (var i = 0; i < Amount; i++)
         {
@@ -73,7 +73,7 @@ public class ScarePower : LexNinja2Power
             VfxColor.Black,
             VfxDuration.Standard
         );
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/NoHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.NoHand);
         return true;
     }
 

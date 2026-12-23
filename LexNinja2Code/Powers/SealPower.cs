@@ -32,7 +32,7 @@ public class SealPower : LexNinja2Power
             return;
         }
         Flash();
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/SouthCrossSeal.wav");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.SouthCrossSeal);
         await CreatureCmd.Stun(Owner);
         await CreatureCmd.GainBlock(Owner, 50, ValueProp.Unpowered, null);
         await PowerCmd.Decrement(this);

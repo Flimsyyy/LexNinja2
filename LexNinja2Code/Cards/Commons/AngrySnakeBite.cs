@@ -33,7 +33,7 @@ public class AngrySnakeBite()
         {
             return;
         }
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/AngrySnakeBite.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.AngrySnakeBite);
         NinjaCompatibility.PlayOnCreatureCenter(play.Target!, "vfx/vfx_bite");
         await CommonActions.Apply<PoisonPower>(choiceContext, this, play);
     }

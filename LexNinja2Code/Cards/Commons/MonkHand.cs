@@ -49,7 +49,7 @@ public class MonkHand()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/MonkHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.MonkHand);
         if (Ninjutsu(play))
         {
             await CommonActions.CardBlock(this, play);

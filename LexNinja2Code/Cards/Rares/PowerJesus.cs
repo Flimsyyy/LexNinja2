@@ -30,7 +30,7 @@ public class PowerJesus() : LexNinja2Card(3, CardType.Skill, CardRarity.Rare, Ta
             }
         }
 
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/PowerJesus.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.PowerJesus);
         await NinjaAnim.TriggerCastAnim(this);
 
         await LexKela.Gain(Owner, LexKela.Get(Owner));

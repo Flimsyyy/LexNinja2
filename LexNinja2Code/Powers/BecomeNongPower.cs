@@ -36,9 +36,9 @@ public class BecomeNongPower : LexNinja2Power
         if (GetInternalData<Data>().SelectedCard == null)
             return;
         Flash();
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/BecomeNong.mp3", 1);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BecomeNong, 1);
         await Cmd.Wait(1f);
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/BingBong.mp3", 0.3f);
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BingBong, 0.3f);
         var card = GetInternalData<Data>().SelectedCard;
         if (card == null)
             return;

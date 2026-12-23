@@ -23,7 +23,7 @@ public class RadiationAnnihilation()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/RadiationAnnihilation.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.RadiationAnnihilation);
         await CommonActions.Apply<Radiation>(choiceContext, this, play);
     }
 

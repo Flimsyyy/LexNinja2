@@ -20,7 +20,7 @@ public class GetAllHands() : LexNinja2Card(2, CardType.Skill, CardRarity.Rare, T
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/GetAllHands.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.GetAllHands);
         await CommonActions.ApplySelf<GetAllHandsPower>(choiceContext, this);
     }
 

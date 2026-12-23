@@ -60,7 +60,7 @@ public class Drink : ModEventTemplate
 
     protected override Task BeforeEventStarted(bool isPreFinished)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Thirsty.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Thirsty);
         GetNewRandomCard();
         return Task.CompletedTask;
     }
@@ -70,7 +70,7 @@ public class Drink : ModEventTemplate
 
     private async Task Drink0()
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/Drink.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.Drink);
         var player = Owner;
         if (player != null)
             await CreatureCmd.Heal(player.Creature, DynamicVars.Heal.BaseValue);
@@ -97,8 +97,8 @@ public class Drink : ModEventTemplate
     {
         NinjaAudio.PlaySfx(
             DynamicVars["Possibility"].BaseValue == 15
-                ? "res://LexNinja2/audio/MoreDrink.mp3"
-                : "res://LexNinja2/audio/MORE!!!.mp3"
+                ? NinjaAudioPaths.MoreDrink
+                : NinjaAudioPaths.MORE
         );
         var player = Owner;
         if (player != null)

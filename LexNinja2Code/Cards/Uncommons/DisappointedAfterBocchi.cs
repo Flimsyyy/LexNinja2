@@ -24,7 +24,7 @@ public class DisappointedAfterBocchi()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/DisappointedAfterBocchi.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.DisappointedAfterBocchi);
         await CommonActions.ApplySelf<DisappointedPower>(choiceContext, this);
     }
 

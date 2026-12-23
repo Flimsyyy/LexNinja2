@@ -21,7 +21,7 @@ public class OiShengLong()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/OiShoryuKen.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.OiShoryuKen);
         await LexKela.Gain(this);
         await CommonActions
             .CardAttack(this, play, vfx: "vfx/vfx_thrash", tmpSfx: "blunt_attack.mp3")

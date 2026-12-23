@@ -38,7 +38,7 @@ public class FlameThrower()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/FlameThrower.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.FlameThrower);
         var instance = NCombatRoom.Instance;
         instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(play.Target!)!);
         await CommonActions.CardAttack(this, play).Execute(choiceContext);

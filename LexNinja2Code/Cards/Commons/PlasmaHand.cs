@@ -19,7 +19,7 @@ public class PlasmaHand() : LexNinja2Card(1, CardType.Skill, CardRarity.Common, 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/PlasmaHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.PlasmaHand);
         await CommonActions.Draw(this, choiceContext);
         await LexKela.Gain(this);
     }

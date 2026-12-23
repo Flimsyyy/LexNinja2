@@ -29,7 +29,7 @@ public class BuddhaHand()
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        NinjaAudio.PlaySfx("res://LexNinja2/audio/BuddhaHand.mp3");
+        NinjaAudio.PlaySfx(NinjaAudioPaths.BuddhaHand);
         await CommonActions
             .CardAttack(this, play, vfx: "vfx/vfx_attack_blunt")
             .Execute(choiceContext);
