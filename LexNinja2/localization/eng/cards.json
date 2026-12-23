@@ -315,18 +315,18 @@
   "LEX_NINJA2_CARD_HAMOOD_KILL_ALL.description": "At the end of your turn, if this card is in your [gold]hand[/gold], ALL players and enemies take {CalculatedDamage:diff()} damage.\nAdd a '9' at the end of the damage number for each player.",
   "LEX_NINJA2_CARD_HAMOOD_KILL_ALL.title": "Hamoodgeddon",
 
-  "LEX_NINJA2_CARD_MOSQUITO_HAND.description": "If this is not in your [gold]Exhaust Pile[/gold], Any card you play makes a mosquito noise.",
+  "LEX_NINJA2_CARD_MOSQUITO_HAND.description": "If this is not in your [gold]Exhaust Pile[/gold], any card you play makes a mosquito noise.",
   "LEX_NINJA2_CARD_MOSQUITO_HAND.title": "Mosquito Hand",
 
   "LEX_NINJA2_CARD_TRUE_LEECH_FRIEND.description": "This turn, drain {Leech:diff()} [gold]Strength[/gold] from an ally who played fewer cards than you this turn.",
   "LEX_NINJA2_CARD_TRUE_LEECH_FRIEND.title": "Backstabbing Drain",
   
-  "LEX_NINJA2_CARD_FLASH_SLASH.description": "",
-  "LEX_NINJA2_CARD_FLASH_SLASH.title": "",
+  "LEX_NINJA2_CARD_FLASH_SLASH.description": "Deal {Damage:diff()} damage, target loses [gold]Strength[/gold] equal to damage dealt this turn.",
+  "LEX_NINJA2_CARD_FLASH_SLASH.title": "Lightning Amputate",
   
-  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.description": "",
-  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.title": "",
+  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.description": "Gain {NinjaFlightPower:diff()} [gold]Flying[/gold].",
+  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.title": "Nano Levitation",
   
-  "LEX_NINJA2_CARD_I_CANT_IMAGINE.description": "",
-  "LEX_NINJA2_CARD_I_CANT_IMAGINE.title": ""
+  "LEX_NINJA2_CARD_I_CANT_IMAGINE.description": "Convert each of your {Kela:secondaryResourceIcons(1)} into {Energy:energyIcons()} and {Block:diff()} [gold]Block[/gold].",
+  "LEX_NINJA2_CARD_I_CANT_IMAGINE.title": "Spirit Sunyata"
 }
