@@ -325,5 +325,8 @@
   "LEX_NINJA2_CARD_FLASH_SLASH.title": "我闪现切你的手",
   
   "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.description": "获得{NinjaFlightPower:diff()}层[gold]飞行[/gold]。",
-  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.title": "我学纳米飞行术"
+  "LEX_NINJA2_CARD_LEARN_NAMI_FLYING.title": "我学纳米飞行术",
+  
+  "LEX_NINJA2_CARD_I_CANT_IMAGINE.description": "将每点{lexKelaIcon:secondaryResourceIcons(1)}转化为{Energy:energyIcons()}和{Block:diff()}点[gold]格挡[/gold]。",
+  "LEX_NINJA2_CARD_I_CANT_IMAGINE.title": "啊搞得我想都想不到"
 }
