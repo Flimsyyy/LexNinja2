@@ -19,8 +19,18 @@ public class LexKelaSingleton()
     : HookedSingletonModel(HookType.Combat),
         ISecondaryResourceHookListener
 {
-    private readonly Dictionary<Player, bool> _isActive = new();
-    private readonly Dictionary<Player, bool> _usedLexKela = new();
+    private static readonly Dictionary<Player, bool> _isActive = new();
+    private static readonly Dictionary<Player, bool> _usedLexKela = new();
+
+    public static void Activate(Player player)
+    {
+        _isActive[player] = true;
+    }
+
+    public static bool IsActive(Player player)
+    {
+        return _isActive.TryGetValue(player, out var active) && active;
+    }
 
     public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
