@@ -77,4 +77,9 @@ public class NinjaFlightPower : LexNinja2Power
     {
         public int DamageReceived;
     }
+
+#pragma warning disable RITSU013
+    public override string CustomIconPath => "res://images/packed/modifiers/flight.png";
+    public override string CustomBigIconPath => "res://images/packed/modifiers/flight.png";
+#pragma warning restore RITSU013
 }
