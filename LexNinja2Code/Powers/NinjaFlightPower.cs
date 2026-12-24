@@ -4,6 +4,7 @@ using LexNinja2.LexNinja2Code.Api.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -71,6 +72,16 @@ public class NinjaFlightPower : LexNinja2Power
         }
 
         await PowerCmd.Remove(this);
+    }
+
+    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner)
+        {
+            return Task.CompletedTask;
+        }
+        GetInternalData<Data>().DamageReceived = 0;
+        return Task.CompletedTask;
     }
 
     private class Data
