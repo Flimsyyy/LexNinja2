@@ -13,10 +13,11 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace LexNinja2.LexNinja2Code.Cards.Events;
+namespace LexNinja2.LexNinja2Code.Cards.Ancients;
 
 [RegisterCard(typeof(TokenCardPool))]
-public class AlanWalker() : LexNinja2BaseCard(3, CardType.Power, CardRarity.Event, TargetType.Self)
+public class AlanWalker()
+    : LexNinja2BaseCard(3, CardType.Power, CardRarity.Ancient, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<AlanWalkerPower>(1)];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>

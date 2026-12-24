@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using LexNinja2.LexNinja2Code.Api;
-using LexNinja2.LexNinja2Code.Cards.Curses;
+using LexNinja2.LexNinja2Code.Cards.Ancients;
 using MegaCrit.Sts2.Core.Audio.Debug;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
