@@ -158,7 +158,7 @@
   "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.smartDescription": "Takes [blue]{Multiplicative}%[/blue] less [gold]Attack[/gold] damage, cancelled if dealt [gold]Attack[/gold] damage [blue]{Amount}[/blue] {Amount:plural:time|times} in one turn.",
   "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.title": "Flying",
   
-  "LEX_NINJA2_POWER_PEA_SHOOTER.description": "At the end of your turn, deal [blue]2[/blue] damage to random enemy, times equal to your Peashooter.",
+  "LEX_NINJA2_POWER_PEA_SHOOTER.description": "At the end of your turn, deal [blue]2[/blue] damage to random enemy [blue]{Amount}[/blue] {Amount:plural:time|times}.",
   "LEX_NINJA2_POWER_PEA_SHOOTER.smartDescription": "At the end of your turn, deal [blue]2[/blue] damage to random enemy [blue]{Amount}[/blue] {Amount:plural:time|times}.",
   "LEX_NINJA2_POWER_PEA_SHOOTER.title": "Peashooter"
 }
