@@ -43,6 +43,7 @@ public partial class MainFile : Node
         var patcher = RitsuLibFramework.CreatePatcher(ModId, "ninja-patches");
 
         patcher.RegisterPatch<HealRestSiteOptionOnSelectPatch>();
+        patcher.RegisterPatch<CardPileAddInternalPatch>();
 
         if (!patcher.PatchAll())
             throw new InvalidOperationException("Critical patches failed.");

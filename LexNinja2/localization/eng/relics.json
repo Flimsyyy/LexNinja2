@@ -35,5 +35,9 @@
   "LEX_NINJA2_RELIC_TOILET_WATER.flavor": "Originally a liquid meant to soothe insect bites, it surprisingly has great cleansing effects.",
   "LEX_NINJA2_RELIC_TOILET_WATER.title": "Florida Water",
 
-  "SEA_GLASS.LEX_NINJA2_CHARACTER_LEX_NINJA2.title": "Ninjutsu Glass"
+  "SEA_GLASS.LEX_NINJA2_CHARACTER_LEX_NINJA2.title": "Ninjutsu Glass",
+  
+  "LEX_NINJA2_RELIC_SPY_PEA_SHOOTER.description": "At the start of combat, gain [blue]{PeaShooter}[/blue] [gold]Peashooter[/gold].",
+  "LEX_NINJA2_RELIC_SPY_PEA_SHOOTER.flavor": "A spying peashooter is as well a ninja.",
+  "LEX_NINJA2_RELIC_SPY_PEA_SHOOTER.title": "Peashooter Spy"
 }

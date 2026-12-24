@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using Godot;
 using LexNinja2.LexNinja2Code.Api.Extensions;
+using LexNinja2.LexNinja2Code.Singleton;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -95,6 +96,10 @@ public class LexKela
         );
 
         resources.AlwaysShowInCombatUiForCharacter<Character.LexNinja2>(Definition.LocalId);
+        resources.RegisterCombatUiAlwaysVisibleWhen(
+            Definition.LocalId,
+            context => LexKelaSingleton.IsActive(context.Player)
+        );
     }
 
     public static int Get(Player player)

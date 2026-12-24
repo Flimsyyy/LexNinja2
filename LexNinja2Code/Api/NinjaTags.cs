@@ -9,7 +9,6 @@ namespace LexNinja2.LexNinja2Code.Api;
 [RegisterOwnedCardTag(nameof(Snake))]
 [RegisterOwnedCardTag(nameof(Food))]
 [RegisterOwnedCardTag(nameof(Holy))]
-[RegisterOwnedCardTag(nameof(Mamba))]
 public class NinjaTags
 {
     public static readonly CardTag Ninjutsu = ModContentRegistry
@@ -26,9 +25,5 @@ public class NinjaTags
 
     public static readonly CardTag Holy = ModContentRegistry
         .GetQualifiedCardTagId(MainFile.ModId, nameof(Holy))
-        .GetModCardTag();
-
-    public static readonly CardTag Mamba = ModContentRegistry
-        .GetQualifiedCardTagId(MainFile.ModId, nameof(Mamba))
         .GetModCardTag();
 }

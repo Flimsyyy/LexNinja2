@@ -152,5 +152,13 @@
 
   "LEX_NINJA2_POWER_NO_LEXKELA_POWER.description": "无法获得[gold]蕾克拉[/gold][blue]1[/blue]回合。",
   "LEX_NINJA2_POWER_NO_LEXKELA_POWER.smartDescription": "无法获得{lexKelaIcon:secondaryResourceIcons(1)}[blue]{Amount}[/blue]回合。",
-  "LEX_NINJA2_POWER_NO_LEXKELA_POWER.title": "无法获取蕾克拉"
+  "LEX_NINJA2_POWER_NO_LEXKELA_POWER.title": "无法获取蕾克拉",
+  
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.description": "将所受到的[gold]攻击[/gold]伤害降低[blue]50%[/blue]，如果在一个回合内被[gold]攻击[/gold]伤害[blue]1[/blue]次，就会结束该效果。",
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.smartDescription": "将所受到的[gold]攻击[/gold]伤害降低[blue]{Multiplicative}%[/blue]，如果在一个回合内被[gold]攻击[/gold]伤害[blue]{Amount}[/blue]次，就会结束该效果。",
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.title": "飞行",
+  
+  "LEX_NINJA2_POWER_PEA_SHOOTER.description": "你的回合结束时，随机造成[blue]2[/blue]点伤害[blue]{Amount}[/blue]次。",
+  "LEX_NINJA2_POWER_PEA_SHOOTER.smartDescription": "你的回合结束时，随机造成[blue]2[/blue]点伤害[blue]{Amount}[/blue]次。",
+  "LEX_NINJA2_POWER_PEA_SHOOTER.title": "豌豆射手"
 }

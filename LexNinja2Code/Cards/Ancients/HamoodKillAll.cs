@@ -12,11 +12,11 @@ using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 
-namespace LexNinja2.LexNinja2Code.Cards.Curses;
+namespace LexNinja2.LexNinja2Code.Cards.Ancients;
 
 [RegisterCard(typeof(CurseCardPool))]
 public class HamoodKillAll()
-    : LexNinja2BaseCard(1, CardType.Curse, CardRarity.Curse, TargetType.None)
+    : LexNinja2BaseCard(1, CardType.Curse, CardRarity.Ancient, TargetType.None)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [

@@ -152,5 +152,13 @@
 
   "LEX_NINJA2_POWER_NO_LEXKELA_POWER.description": "Cannot gain [gold]Lexkra[/gold] for [blue]1[/blue] turn.",
   "LEX_NINJA2_POWER_NO_LEXKELA_POWER.smartDescription": "Cannot gain {lexKelaIcon:secondaryResourceIcons(1)} for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
-  "LEX_NINJA2_POWER_NO_LEXKELA_POWER.title": "Cannot Gain Lexkra"
+  "LEX_NINJA2_POWER_NO_LEXKELA_POWER.title": "Cannot Gain Lexkra",
+  
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.description": "Takes [blue]50%[/blue] less [gold]Attack[/gold] damage, cancelled if dealt [gold]Attack[/gold] damage [blue]1[/blue] time in one turn.",
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.smartDescription": "Takes [blue]{Multiplicative}%[/blue] less [gold]Attack[/gold] damage, cancelled if dealt [gold]Attack[/gold] damage [blue]{Amount}[/blue] {Amount:plural:time|times} in one turn.",
+  "LEX_NINJA2_POWER_NINJA_FLIGHT_POWER.title": "Flying",
+  
+  "LEX_NINJA2_POWER_PEA_SHOOTER.description": "At the end of your turn, deal [blue]2[/blue] damage to random enemy [blue]{Amount}[/blue] {Amount:plural:time|times}.",
+  "LEX_NINJA2_POWER_PEA_SHOOTER.smartDescription": "At the end of your turn, deal [blue]2[/blue] damage to random enemy [blue]{Amount}[/blue] {Amount:plural:time|times}.",
+  "LEX_NINJA2_POWER_PEA_SHOOTER.title": "Peashooter"
 }
