@@ -81,6 +81,7 @@ public class NinjaFlightPower : LexNinja2Power
             return Task.CompletedTask;
         }
         GetInternalData<Data>().DamageReceived = 0;
+        InvokeDisplayAmountChanged();
         return Task.CompletedTask;
     }
 
