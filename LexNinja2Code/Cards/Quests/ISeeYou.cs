@@ -108,6 +108,7 @@ public class ISeeYou() : LexNinja2BaseCard(-1, CardType.Quest, CardRarity.Quest,
         {
             NinjaAudio.StopMusic(NinjaAudioPaths.Fadeded);
             NinjaAudio.PlaySfx(NinjaAudioPaths.Fadeded);
+            PlayerCmd.CompleteQuest(this);
             CardModel aW = Owner.RunState.CreateCard<AlanWalker>(Owner);
             CardCmd.Upgrade(aW);
             CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(aW, PileType.Deck));
