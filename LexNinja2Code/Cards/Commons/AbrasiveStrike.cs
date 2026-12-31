@@ -11,21 +11,13 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace LexNinja2.LexNinja2Code.Cards.Uncommons;
+namespace LexNinja2.LexNinja2Code.Cards.Commons;
 
 public class AbrasiveStrike()
-    : LexNinja2Card(
-        1,
-        CardType.Attack,
-        NinjaHelper.GetValueByChallengeMode(CardRarity.Common, CardRarity.Uncommon),
-        TargetType.AnyEnemy
-    )
+    : LexNinja2Card(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [
-            new PowerVar<ThornsPower>(2),
-            new DamageVar(NinjaHelper.GetValueByChallengeMode(7, 8), ValueProp.Move),
-        ];
+        [new PowerVar<ThornsPower>(2), new DamageVar(7, ValueProp.Move)];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)

@@ -10,21 +10,16 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace LexNinja2.LexNinja2Code.Cards.Commons;
+namespace LexNinja2.LexNinja2Code.Cards.Uncommons;
 
 public class HandsTickle()
-    : LexNinja2Card(
-        2,
-        CardType.Attack,
-        NinjaHelper.GetValueByChallengeMode(CardRarity.Uncommon, CardRarity.Common),
-        TargetType.AnyEnemy
-    )
+    : LexNinja2Card(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     private const string CalculatedHits = "CalculatedHits";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
-            new DamageVar(4, ValueProp.Move),
+            new DamageVar(3, ValueProp.Move),
             new CalculationBaseVar(0M),
             new CalculationExtraVar(1M),
             new CalculatedVar(CalculatedHits).WithMultiplier(
