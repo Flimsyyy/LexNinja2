@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using LexNinja2.LexNinja2Code.Api;
 using LexNinja2.LexNinja2Code.Api.Cards;
@@ -15,7 +16,7 @@ namespace LexNinja2.LexNinja2Code.Cards.Rares;
 public class NuclearDragon() : LexNinja2Card(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<NuclearDragonPower>(6)];
+        [new PowerVar<NuclearDragonPower>(4)];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [LexKela.HoverTip()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -26,7 +27,7 @@ public class NuclearDragon() : LexNinja2Card(1, CardType.Power, CardRarity.Rare,
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Power<NuclearDragonPower>().UpgradeValueBy(1);
     }
 
     public override string CustomPortraitPath => $"NuclearDragon_p.png".BigCardImagePath();

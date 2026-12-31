@@ -42,7 +42,7 @@ public sealed class TheSpectre : ModEventTemplate
     // 事件开始前的逻辑。这里是禁止玩家移除药水
     protected override Task BeforeEventStarted(bool isPreFinished)
     {
-        NinjaAudio.PlayMusicLooped(NinjaAudioPaths.TheSpectre, 0.25f);
+        NinjaAudio.PlayMusicLooped(NinjaAudioPaths.TheSpectre, 0.6f);
         return Task.CompletedTask;
     }
 

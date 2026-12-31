@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace LexNinja2.LexNinja2Code.Powers;
@@ -32,11 +32,11 @@ public class DisappointedPower : LexNinja2Power
             return;
         }
         internalData.CardPlayed = null;
-        var weakSelf = await PowerCmd.Apply<WeakPower>(context, Owner, 1, null, null);
-        if (weakSelf != null)
-        {
-            weakSelf.SkipNextDurationTick = false;
-        }
+        await CardPileCmd.AddGeneratedCardToCombat(
+            CombatState.CreateCard<Sadness>(Owner.Player),
+            PileType.Hand,
+            Owner.Player
+        );
         await PowerCmd.Decrement(this);
     }
 

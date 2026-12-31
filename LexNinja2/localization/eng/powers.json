@@ -56,8 +56,8 @@
   "LEX_NINJA2_POWER_BECOME_NONG_POWER.smartDescription": "[gold]{Card}[/gold] - grab more good cards. At the end of combat, add [blue]{Amount}[/blue] {Amount:plural:cpoy|copies} to your [gold]deck[/gold].",
   "LEX_NINJA2_POWER_BECOME_NONG_POWER.title": "Mr. Bing Bong",
 
-  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.description": "The next Attack you play deals triple damage, After playing the Attack, gain [gold]Weak[/gold].",
-  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.smartDescription": "The next {Amount:plural:Attack you play deals|[blue]{}[/blue] Attacks you play deal} triple damage, After playing the Attack, gain [gold]Weak[/gold].",
+  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.description": "The next Attack you play deals triple damage, After playing the Attack, add [blue]1[/blue] [gold]Sadness[/gold] into your [gold]Hand[/gold].",
+  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.smartDescription": "The next {Amount:plural:Attack you play deals|[blue]{}[/blue] Attacks you play deal} triple damage, After playing the Attack, add [blue]1[/blue] [gold]Sadness[/gold] into your [gold]Hand[/gold].",
   "LEX_NINJA2_POWER_DISAPPOINTED_POWER.title": "Bocchi not Rock",
 
   "LEX_NINJA2_POWER_GOOD_NIGHT_POWER.description": "You [gold]rest[/gold] for one turn and cannot play any cards.",

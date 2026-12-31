@@ -56,8 +56,8 @@
   "LEX_NINJA2_POWER_BECOME_NONG_POWER.smartDescription": "[gold]{Card}[/gold]好牌多抓，战斗结束时将[blue]{Amount}[/blue]张复制品加入你的[gold]卡组[/gold]。",
   "LEX_NINJA2_POWER_BECOME_NONG_POWER.title": "农神",
 
-  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.description": "你打出的下一张攻击牌造成三倍伤害，打出攻击牌后获得[gold]虚弱[/gold]。",
-  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.smartDescription": "你打出的下[blue]{Amount}[/blue]张攻击牌造成三倍伤害，打出攻击牌后获得[gold]虚弱[/gold]。",
+  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.description": "你打出的下一张攻击牌造成[blue]3[/blue]倍伤害，打出攻击牌后，在你的[gold]手牌[/gold]中加入[blue]1[/blue]张[gold]悲伤[/gold]。",
+  "LEX_NINJA2_POWER_DISAPPOINTED_POWER.smartDescription": "你打出的下[blue]{Amount}[/blue]张攻击牌造成三倍伤害，打出攻击牌后，在你的[gold]手牌[/gold]中加入[blue]1[/blue]张[gold]悲伤[/gold]。",
   "LEX_NINJA2_POWER_DISAPPOINTED_POWER.title": "很失望，刚看完孤独摇滚",
 
   "LEX_NINJA2_POWER_GOOD_NIGHT_POWER.description": "你[gold]休息[/gold]一回合，无法出牌。",

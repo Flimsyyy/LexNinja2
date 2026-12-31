@@ -18,9 +18,9 @@ public class ManTooWeak() : LexNinja2Card(2, CardType.Power, CardRarity.Uncommon
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
-            new PowerVar<StrengthPower>(NinjaHelper.GetValueByChallengeMode(3, 5)),
-            new PowerVar<DexterityPower>(NinjaHelper.GetValueByChallengeMode(3, 5)),
-            new PowerVar<ManTooWeakPower>(NinjaHelper.GetValueByChallengeMode(1, 2)),
+            new PowerVar<StrengthPower>(3),
+            new PowerVar<DexterityPower>(3),
+            new PowerVar<ManTooWeakPower>(1),
         ];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips => [LexKela.HoverTip()];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [NinjaKeyword.Hand];
@@ -35,15 +35,8 @@ public class ManTooWeak() : LexNinja2Card(2, CardType.Power, CardRarity.Uncommon
 
     protected override void OnUpgrade()
     {
-        if (NinjaConfig.IsChallengeMode())
-        {
-            DynamicVars.Power<StrengthPower>().UpgradeValueBy(1);
-            DynamicVars.Power<DexterityPower>().UpgradeValueBy(1);
-        }
-        else
-        {
-            DynamicVars.Power<ManTooWeakPower>().UpgradeValueBy(-1);
-        }
+        DynamicVars.Power<StrengthPower>().UpgradeValueBy(1);
+        DynamicVars.Power<DexterityPower>().UpgradeValueBy(1);
     }
 
     public override string CustomPortraitPath => $"ManTooWeak_p.png".BigCardImagePath();

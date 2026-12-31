@@ -52,7 +52,7 @@ public class TheGreatSeal : ModEventTemplate
         Cmd.Wait(2f, true);
         NinjaAudio.PlaySfx(NinjaAudioPaths.Hamood, 0.25f);
         // NinjaAudio.PlayLooped(NinjaAudioPaths.TheGreatSeal,0.25f);
-        NinjaAudio.PlayMusicLooped(NinjaAudioPaths.TheGreatSeal2, 0.25f);
+        NinjaAudio.PlayMusicLooped(NinjaAudioPaths.TheGreatSeal2, 0.6f);
         return Task.CompletedTask;
     }
 

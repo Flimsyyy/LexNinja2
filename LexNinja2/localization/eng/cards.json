@@ -139,7 +139,7 @@
   "LEX_NINJA2_CARD_BECOME_NONG.description": "Choose a {IfChallengeMode:cond:{IfUpgraded:show:|Random}|} card in your [gold]Hand[/gold]. At the end of combat, add {BecomeNongPower:diff()} copy of it to your [gold]deck[/gold].",
   "LEX_NINJA2_CARD_BECOME_NONG.title": "Mr. Bing Bong",
 
-  "LEX_NINJA2_CARD_DISAPPOINTED_AFTER_BOCCHI.description": "Your next Attack deals triple damage.\nAfter playing your next Attack, gain 1 [gold]Weak[/gold].",
+  "LEX_NINJA2_CARD_DISAPPOINTED_AFTER_BOCCHI.description": "Your next Attack deals triple damage.\nAfter playing your next Attack, add 1 [gold]Sadness[/gold] into your [gold]Hand[/gold].",
   "LEX_NINJA2_CARD_DISAPPOINTED_AFTER_BOCCHI.title": "Bocchi not Rock",
 
   "LEX_NINJA2_CARD_BLACK_DRAGON_HAND.description": "Apply {WeakPower:diff()} [gold]Weak[/gold], remove [gold]Intangible[/gold] from target.\n[gold]Ninjutsu[/gold] {RenShu:renShu()}: Steal {HpLoss:diff()} Max HP from target.",
