@@ -27,8 +27,23 @@ public class ScienceSingleton()
             return false;
         }
         modifiedCost = originalCost - LexKela.Get(player);
-        card.InvokeEnergyCostChanged();
         return true;
+    }
+
+    public Task AfterSecondaryResourceChanged(SecondaryResourceChangeContext context)
+    {
+        if (context.Definition.Id != LexKela.Id)
+        {
+            return Task.CompletedTask;
+        }
+        foreach (var card in PileType.Hand.GetPile(context.Player).Cards)
+        {
+            if (card.Keywords.Contains(NinjaKeyword.Science))
+            {
+                card.InvokeEnergyCostChanged();
+            }
+        }
+        return Task.CompletedTask;
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
