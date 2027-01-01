@@ -21,7 +21,7 @@ public class ScienceSingleton()
     )
     {
         var player = card.Owner;
-        if (!card.Keywords.Contains(NinjaKeyword.Science))
+        if (!HasScienceKeyword(card))
         {
             modifiedCost = originalCost;
             return false;
@@ -38,7 +38,7 @@ public class ScienceSingleton()
         }
         foreach (var card in PileType.Hand.GetPile(context.Player).Cards)
         {
-            if (card.Keywords.Contains(NinjaKeyword.Science))
+            if (HasScienceKeyword(card))
             {
                 card.InvokeEnergyCostChanged();
             }
@@ -49,10 +49,15 @@ public class ScienceSingleton()
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (!card.Keywords.Contains(NinjaKeyword.Science))
+        if (!HasScienceKeyword(card))
         {
             return;
         }
         await LexKela.Spend(card.Owner, 1, card);
+    }
+
+    internal static bool HasScienceKeyword(CardModel card)
+    {
+        return card.GetKeywordsWithSources(KeywordSources.Local).Contains(NinjaKeyword.Science);
     }
 }

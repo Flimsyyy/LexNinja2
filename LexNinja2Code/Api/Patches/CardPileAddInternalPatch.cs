@@ -47,7 +47,7 @@ internal sealed class CardPileAddInternalPatch : IPatchMethod
         }
 
         if (
-            !card.Keywords.Contains(NinjaKeyword.Science)
+            !ScienceSingleton.HasScienceKeyword(card)
             && !card.DynamicVars.ContainsKey(LexKelaVar.Key)
             && !card.DynamicVars.ContainsKey(NinjutsuVar.Key)
         )
